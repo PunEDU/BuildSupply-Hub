@@ -12,8 +12,15 @@
 <body>
     <header class="site-header">
         <div class="container app-width d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
-            <a class="brand" href="/contractor/rfqs">BuildSupply Hub</a>
-            <span class="workspace-label">Contractor workspace</span>
+            <a class="brand" href="/">BuildSupply Hub</a>
+            {{#if user}}
+            <div class="d-flex align-items-center flex-wrap gap-3">
+                <span class="workspace-label">{{user.display_name}}</span>
+                <form action="/sign-out" method="post">
+                    <button class="btn btn-sm btn-outline-light" type="submit">Sign out</button>
+                </form>
+            </div>
+            {{/if}}
         </div>
     </header>
     <main class="container app-width py-4 py-md-5">

@@ -17,6 +17,7 @@ h1 { font-size: clamp(1.65rem, 5vw, 2.4rem); font-weight: 700; letter-spacing: -
 .material-text { min-width: 10rem; }
 .surface { border: 1px solid var(--border); border-radius: .8rem; background: white; }
 .form-surface { max-width: 750px; }
+.sign-in-form { max-width: 460px; }
 .status { background: #e0efe8; color: #154c40; border-radius: .35rem; padding: .2rem .5rem; font-size: .75rem; font-weight: 700; }
 .table > :not(caption) > * > * { padding: .85rem; border-color: #e6ece9; }
 .table thead th { background: #ecf3ef; color: var(--ink); font-size: .875rem; }

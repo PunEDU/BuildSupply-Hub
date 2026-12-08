@@ -5,6 +5,8 @@
   "engines": { "node": ">=22.21" },
   "scripts": {
     "start": "node --env-file-if-exists=.env app.js",
+    "setup": "node --env-file-if-exists=.env scripts/setup.js",
+    "setup:demo": "node --env-file-if-exists=.env scripts/setup.js --demo",
     "test": "node --env-file-if-exists=.env --test"
   },
   "dependencies": {

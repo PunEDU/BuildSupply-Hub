@@ -1,6 +1,6 @@
 const mysql = require('mysql2/promise');
 
-function createPool(env = process.env) {
+function createPool(env = process.env, options = {}) {
     if (!env.DB_PASSWORD) throw new Error('Set DB_PASSWORD in .env before starting the app.');
 
     return mysql.createPool({
@@ -13,6 +13,7 @@ function createPool(env = process.env) {
         dateStrings: true,
         connectionLimit: 8,
         connectTimeout: 5000,
+        ...options,
     });
 }
 

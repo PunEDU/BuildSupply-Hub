@@ -10,7 +10,7 @@ function dateInput(value) {
     return value ? value.slice(0, 16).replace(' ', 'T') : '';
 }
 
-function createRfqRouter(store, buyerId) {
+function createRfqRouter(store) {
     const router = express.Router();
     router.use((_req, res, next) => {
         res.set('Cache-Control', 'no-store').vary('HX-Request');
@@ -18,7 +18,7 @@ function createRfqRouter(store, buyerId) {
     });
     router.param('rfqId', async (req, res, next, value) => {
         const id = positiveId(value);
-        req.rfq = id && await store.getRfq(buyerId, id);
+        req.rfq = id && await store.getRfq(req.user.user_id, id);
         if (!req.rfq) return missing(res);
         req.rfqPath = `${listPath}/${id}`;
         next();
@@ -62,22 +62,22 @@ function createRfqRouter(store, buyerId) {
 
     async function conflict(req, res, outcome, fragment = false) {
         if (outcome === 'missing') return missing(res);
-        req.rfq = await store.getRfq(buyerId, req.rfq.rfq_id);
+        req.rfq = await store.getRfq(req.user.user_id, req.rfq.rfq_id);
         if (!req.rfq) return missing(res);
         return detail(req, res, { status: 409, notice: outcome === 'locked' ? locked : stale, fragment });
     }
 
-    router.get('/', async (_req, res) => {
-        res.render('rfq-list', { title: 'Requests for quotation', rfqs: await store.listRfqs(buyerId) });
+    router.get('/', async (req, res) => {
+        res.render('rfq-list', { title: 'Requests for quotation', rfqs: await store.listRfqs(req.user.user_id) });
     });
 
-    router.get('/new', async (_req, res) => draftForm(res, { sites: await store.listSites(buyerId) }));
+    router.get('/new', async (req, res) => draftForm(res, { sites: await store.listSites(req.user.user_id) }));
 
     router.post('/', async (req, res) => {
-        const sites = await store.listSites(buyerId);
+        const sites = await store.listSites(req.user.user_id);
         const { values, errors, fields } = rfqInput(req.body, sites);
         if (Object.keys(errors).length) return draftForm(res, { sites, values, errors, status: 422 });
-        const id = await store.addRfq(buyerId, fields);
+        const id = await store.addRfq(req.user.user_id, fields);
         res.redirect(303, `${listPath}/${id}`);
     });
 
@@ -91,7 +91,7 @@ function createRfqRouter(store, buyerId) {
             requested_delivery_start: dateInput(rfq.requested_delivery_start),
             requested_delivery_end: dateInput(rfq.requested_delivery_end),
         };
-        return draftForm(res, { sites: await store.listSites(buyerId), rfq, values });
+        return draftForm(res, { sites: await store.listSites(req.user.user_id), rfq, values });
     });
 
     router.post('/:rfqId/edit', async (req, res) => {
@@ -99,16 +99,16 @@ function createRfqRouter(store, buyerId) {
         if (rfq.status !== 'DRAFT') return conflict(req, res, 'locked');
         const version = positiveId(req.body?.lock_version);
         if (rfq.lock_version !== version) return conflict(req, res, 'stale');
-        const sites = await store.listSites(buyerId);
+        const sites = await store.listSites(req.user.user_id);
         const { values, errors, fields } = rfqInput(req.body, sites);
         if (Object.keys(errors).length) return draftForm(res, { sites, rfq, values, errors, status: 422 });
-        const outcome = await store.updateRfq(buyerId, rfq.rfq_id, version, fields);
+        const outcome = await store.updateRfq(req.user.user_id, rfq.rfq_id, version, fields);
         if (outcome !== 'saved') return conflict(req, res, outcome);
         res.redirect(303, req.rfqPath);
     });
 
     router.post('/:rfqId/delete', async (req, res) => {
-        const outcome = await store.deleteRfq(buyerId, req.rfq.rfq_id, positiveId(req.body?.lock_version));
+        const outcome = await store.deleteRfq(req.user.user_id, req.rfq.rfq_id, positiveId(req.body?.lock_version));
         if (outcome !== 'saved') return conflict(req, res, outcome);
         res.redirect(303, listPath);
     });
@@ -134,8 +134,8 @@ function createRfqRouter(store, buyerId) {
             return detail(req, res, { values, errors, editId: req.itemId, fragment: true, status: 422 });
         }
         const outcome = req.itemId
-            ? await store.updateItem(buyerId, rfqId, req.itemId, version, fields)
-            : await store.addItem(buyerId, rfqId, fields);
+            ? await store.updateItem(req.user.user_id, rfqId, req.itemId, version, fields)
+            : await store.addItem(req.user.user_id, rfqId, fields);
         if (outcome !== 'saved') return conflict(req, res, outcome, true);
         return itemSaved(req, res, req.itemId ? 'Material updated.' : 'Material added.');
     }
@@ -148,7 +148,7 @@ function createRfqRouter(store, buyerId) {
     router.post('/:rfqId/items', saveItem);
     router.post('/:rfqId/items/:itemId/edit', saveItem);
     router.post('/:rfqId/items/:itemId/delete', async (req, res) => {
-        const outcome = await store.deleteItem(buyerId, req.rfq.rfq_id, req.itemId, positiveId(req.body?.lock_version));
+        const outcome = await store.deleteItem(req.user.user_id, req.rfq.rfq_id, req.itemId, positiveId(req.body?.lock_version));
         if (outcome !== 'saved') return conflict(req, res, outcome, true);
         return itemSaved(req, res, 'Material removed.');
     });

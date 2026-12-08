@@ -4,7 +4,7 @@ const { randomInt } = require('node:crypto');
 const { after, before, test } = require('node:test');
 const { createApp } = require('../app');
 const { createPool } = require('../db');
-const { createRfqStore } = require('../rfq-store');
+const { hashPassword } = require('../accounts');
 
 const base = '/contractor/rfqs';
 const buyerId = randomInt(1000000000, 2000000000);
@@ -12,6 +12,7 @@ let pool;
 let server;
 let siteId;
 let unitId;
+let cookie;
 
 before(async () => {
     pool = createPool();
@@ -19,9 +20,16 @@ before(async () => {
         'Run this test against the dedicated Assignment 4 database.');
     [[{ jobsite_id: siteId }]] = await pool.query('SELECT jobsite_id FROM jobsite ORDER BY jobsite_id LIMIT 1');
     [[{ unit_id: unitId }]] = await pool.query('SELECT unit_id FROM unit ORDER BY unit_id LIMIT 1');
+    const email = `rfq-test-${buyerId}@example.test`;
+    const password = `rfq-test-password-${buyerId}`;
+    await pool.execute(`INSERT INTO app_user (user_id, email, display_name, password_hash, role)
+        VALUES (?, ?, 'RFQ test contractor', ?, 'CONTRACTOR')`, [buyerId, email, await hashPassword(password)]);
     await pool.execute('INSERT INTO buyer_jobsite (buyer_id, jobsite_id) VALUES (?, ?)', [buyerId, siteId]);
-    server = createApp(createRfqStore(pool), buyerId).listen(0, '127.0.0.1');
+    server = createApp(pool).listen(0, '127.0.0.1');
     await once(server, 'listening');
+    const signIn = await post('/sign-in', { email, password });
+    assert.equal(signIn.status, 303);
+    cookie = signIn.headers.get('set-cookie').split(';')[0];
 });
 
 after(async () => {
@@ -31,6 +39,7 @@ after(async () => {
             if (siteId) {
                 await pool.execute('DELETE FROM rfq WHERE created_by_user_id = ?', [buyerId]);
                 await pool.execute('DELETE FROM buyer_jobsite WHERE buyer_id = ?', [buyerId]);
+                await pool.execute('DELETE FROM app_user WHERE user_id = ?', [buyerId]);
             }
         } finally {
             await pool.end();
@@ -39,12 +48,12 @@ after(async () => {
 });
 
 function get(path, headers) {
-    return fetch(`http://127.0.0.1:${server.address().port}${path}`, { headers });
+    return fetch(`http://127.0.0.1:${server.address().port}${path}`, { headers: { ...(cookie && { cookie }), ...headers } });
 }
 
 function post(path, fields, headers) {
     return fetch(`http://127.0.0.1:${server.address().port}${path}`, {
-        method: 'POST', redirect: 'manual', body: new URLSearchParams(fields), headers,
+        method: 'POST', redirect: 'manual', body: new URLSearchParams(fields), headers: { ...(cookie && { cookie }), ...headers },
     });
 }
 

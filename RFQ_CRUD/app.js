@@ -4,8 +4,9 @@ const { engine } = require('express-handlebars');
 const { createPool } = require('./db');
 const { createRfqStore } = require('./rfq-store');
 const { createRfqRouter } = require('./routes/rfqs');
+const { createAccounts, requireRole } = require('./accounts');
 
-function createApp(store, buyerId = 1) {
+function createApp(pool) {
     const app = express();
     app.disable('x-powered-by');
     app.engine('hbs', engine({ extname: '.hbs', helpers: { equal: (left, right) => String(left) === String(right) } }));
@@ -27,8 +28,15 @@ function createApp(store, buyerId = 1) {
     app.get('/assets/htmx.js', (_req, res) => res.sendFile(path.join(
         path.dirname(require.resolve('htmx.org/package.json')), 'dist', 'htmx.min.js',
     )));
-    app.get('/', (_req, res) => res.redirect('/contractor/rfqs'));
-    app.use('/contractor/rfqs', createRfqRouter(store, buyerId));
+    const accounts = createAccounts(pool);
+    app.use(accounts.attachUser);
+    app.get('/', (req, res) => res.redirect(req.user ? (req.user.role === 'CONTRACTOR' ? '/contractor' : '/supplier') : '/sign-in'));
+    app.get('/sign-in', (req, res) => req.user ? res.redirect('/') : res.render('sign-in', { title: 'Sign in' }));
+    app.post('/sign-in', accounts.signIn);
+    app.post('/sign-out', accounts.signOut);
+    app.get('/contractor', requireRole('CONTRACTOR'), (_req, res) => res.render('workspace', { title: 'Contractor workspace' }));
+    app.get('/supplier', requireRole('SUPPLIER'), (_req, res) => res.render('workspace', { title: 'Supplier workspace' }));
+    app.use('/contractor/rfqs', requireRole('CONTRACTOR'), createRfqRouter(createRfqStore(pool)));
     app.use((_req, res) => res.status(404).render('message', { title: 'Page not found' }));
     app.use((error, _req, res, next) => {
         if (res.headersSent) return next(error);
@@ -42,9 +50,9 @@ function createApp(store, buyerId = 1) {
 if (require.main === module) {
     const pool = createPool();
     const port = Number(process.env.PORT || 3104);
-    pool.query('SELECT unit_id FROM unit LIMIT 1').then(() => {
-        const server = createApp(createRfqStore(pool)).listen(port, '127.0.0.1', () => {
-            console.log(`BuildSupply Hub RFQs: http://127.0.0.1:${port}/contractor/rfqs`);
+    pool.query('SELECT user_id FROM app_user LIMIT 1').then(() => {
+        const server = createApp(pool).listen(port, '127.0.0.1', () => {
+            console.log(`BuildSupply Hub: http://127.0.0.1:${port}/`);
         });
         server.on('error', async error => {
             console.error(error.message);
@@ -52,7 +60,7 @@ if (require.main === module) {
             process.exitCode = 1;
         });
     }).catch(async error => {
-        console.error(`Cannot open the Assignment 4 MySQL schema (${error.code || error.message}).`);
+        console.error(`Cannot open the BuildSupply Hub MySQL schema (${error.code || error.message}). Run npm run setup first.`);
         await pool.end();
         process.exitCode = 1;
     });
