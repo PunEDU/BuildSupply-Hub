@@ -29,6 +29,15 @@ Open the [sign-in page](http://127.0.0.1:3104/sign-in). All three accounts use t
 
 The app binds to `127.0.0.1`. The Compose project and MySQL database retain their Assignment 4 names so existing draft records remain available to the demo Contractor. `npm run setup` applies the schema and additive migrations. `npm run setup:demo` also seeds the three review accounts and updates their passwords. `.env` stays local. The Docker volume keeps data across restarts.
 
+## Load the prepared walkthrough
+
+After `npm run setup:demo`, run `npm.cmd run seed:workflow`. It creates two RFQs for the demo Contractor.
+
+- **`RFQ-DEMO-DRAFT`** appears in **Draft RFQs**. Add a `Bag` of Portland cement with a specification and quantity, then invite a supplier. Its live position changes as the request is sent and answered.
+- **`RFQ-DEMO-COMPARE`** appears in **Quotes ready to review**. Harbor Materials quotes a delivered total of `TWD 1050.00` within the requested window. Summit Supply lists a lower material subtotal, with unknown freight and a later delivery window.
+
+Rerunning the seed command leaves both prepared RFQs and any progress in them intact. For a clean walkthrough later, start a review database with a separate Compose project and volume. Both dashboards list actual records, so the Contractor sees only RFQs within their scope and the Supplier sees only its own invitations and submissions.
+
 ## Review the workflow
 
 1. **Create a request.** Sign in as the Contractor, open **Requests for quotation**, and select **Create RFQ**. Select `Riverside Renovation` and enter a future morning delivery window. Save, then add `Portland cement`, specification `Type I`, quantity `10`, and unit `Bag`.
