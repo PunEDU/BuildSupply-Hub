@@ -39,8 +39,9 @@ h1 { font-size: clamp(1.65rem, 5vw, 2.4rem); font-weight: 700; letter-spacing: -
     .materials-table { table-layout: fixed; }
     .materials-table > :not(caption) > * > * { padding: .6rem .3rem; overflow-wrap: anywhere; }
     .materials-table .material-text { min-width: 0; }
-    .materials-table th:nth-child(1) { width: 2.15rem; }
-    .materials-table th:nth-child(3) { width: 4.1rem; }
+    .materials-table thead th { font-size: .8rem; }
+    .materials-table th:nth-child(1) { width: 2.35rem; }
+    .materials-table th:nth-child(3) { width: 4.5rem; }
     .materials-table th:nth-child(4) { width: 2.5rem; }
     .materials-table th:nth-child(5) { width: 4.5rem; }
 }

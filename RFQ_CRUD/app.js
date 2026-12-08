@@ -9,10 +9,18 @@ const { createInvitationStore } = require('./invitation-store');
 const { createInvitationRouter } = require('./routes/invitations');
 const { createQuoteStore } = require('./quote-store');
 
+function formatMoney(value) {
+    const [whole, fraction = ''] = String(value).split('.');
+    return `${whole}.${fraction.replace(/0+$/, '').padEnd(2, '0')}`;
+}
+
 function createApp(pool) {
     const app = express();
     app.disable('x-powered-by');
-    app.engine('hbs', engine({ extname: '.hbs', helpers: { equal: (left, right) => String(left) === String(right) } }));
+    app.engine('hbs', engine({ extname: '.hbs', helpers: {
+        equal: (left, right) => String(left) === String(right),
+        money: formatMoney,
+    } }));
     app.set('view engine', 'hbs');
     app.set('views', path.join(__dirname, 'views'));
 
@@ -40,8 +48,9 @@ function createApp(pool) {
     app.get('/contractor', requireRole('CONTRACTOR'), (_req, res) => res.render('workspace', { title: 'Contractor workspace' }));
     app.get('/supplier', requireRole('SUPPLIER'), (_req, res) => res.render('workspace', { title: 'Supplier workspace' }));
     const invitations = createInvitationStore(pool);
-    const quotes = createQuoteStore(pool, invitations);
-    app.use('/contractor/rfqs', requireRole('CONTRACTOR'), createRfqRouter(createRfqStore(pool), quotes));
+    const rfqs = createRfqStore(pool);
+    const quotes = createQuoteStore(pool, invitations, rfqs);
+    app.use('/contractor/rfqs', requireRole('CONTRACTOR'), createRfqRouter(rfqs, quotes));
     app.use('/supplier/invitations', requireRole('SUPPLIER'), createInvitationRouter(invitations, quotes));
     app.use((_req, res) => res.status(404).render('message', { title: 'Page not found' }));
     app.use((error, _req, res, next) => {
@@ -56,7 +65,7 @@ function createApp(pool) {
 if (require.main === module) {
     const pool = createPool();
     const port = Number(process.env.PORT || 3104);
-    pool.query('SELECT quote_version_id FROM quote_version LIMIT 1').then(() => {
+    pool.query('SELECT rfq_id FROM rfq_selection LIMIT 1').then(() => {
         const server = createApp(pool).listen(port, '127.0.0.1', () => {
             console.log(`BuildSupply Hub: http://127.0.0.1:${port}/`);
         });

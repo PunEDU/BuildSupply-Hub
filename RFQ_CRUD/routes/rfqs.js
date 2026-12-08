@@ -41,11 +41,12 @@ function createRfqRouter(store, quotes) {
         const rfq = req.rfq;
         const fragment = options.fragment && req.get('HX-Request') === 'true';
         const isDraft = rfq.status === 'DRAFT';
-        const [items, units, suppliers, invitations, receivedQuotes] = await Promise.all([
+        const [items, units, suppliers, invitations, receivedQuotes, quoteSelection] = await Promise.all([
             store.listItems(rfq.rfq_id), store.listUnits(),
             !fragment && isDraft ? store.listSuppliers() : [],
             !fragment && !isDraft ? store.listInvitedSuppliers(rfq.rfq_id) : [],
             !fragment && !isDraft ? quotes.received(rfq.rfq_id) : [],
+            !fragment && !isDraft ? quotes.selection(rfq.rfq_id) : null,
         ]);
         const editing = options.editId ? items.find(item => item.rfq_item_id === options.editId) : null;
         if (options.editId && !editing) return missing(res);
@@ -63,6 +64,7 @@ function createRfqRouter(store, quotes) {
             invitations,
             sendError: options.sendError,
             receivedQuotes,
+            quoteSelection,
         };
         res.status(options.status || 200);
         if (fragment) {
@@ -134,6 +136,24 @@ function createRfqRouter(store, quotes) {
         if (outcome.error) return detail(req, res, { status: 422, sendError: outcome.error, selected });
         if (outcome !== 'saved') return conflict(req, res, outcome);
         res.redirect(303, req.rfqPath);
+    });
+
+    async function viewQuote(req, res, status = 200, error, reason) {
+        const quote = await quotes.getForBuyer(req.rfq.rfq_id, positiveId(req.params.versionId));
+        if (!quote) return res.status(404).render('message', { title: 'Quotation not found' });
+        return res.status(status).render('received-quote', { title: 'Supplier quotation', quote, rfqPath: req.rfqPath, error, reason });
+    }
+
+    router.get('/:rfqId/quotes/:versionId', (req, res) => viewQuote(req, res));
+
+    router.post('/:rfqId/quotes/:versionId/select', async (req, res) => {
+        const versionId = positiveId(req.params.versionId);
+        const reason = typeof req.body?.reason === 'string' ? req.body.reason.trim() : '';
+        if (!reason || [...reason].length > 500) return viewQuote(req, res, 422, 'Enter a selection reason of up to 500 characters.', reason);
+        if (!versionId || !await quotes.select(req.user.user_id, req.rfq.rfq_id, versionId, reason)) {
+            return viewQuote(req, res, 409, 'Review the latest available quote and confirm its charges before selecting it.', reason);
+        }
+        return res.redirect(303, `${req.rfqPath}#quotes-heading`);
     });
 
     router.get('/:rfqId/items', (req, res) => detail(req, res, { fragment: true }));

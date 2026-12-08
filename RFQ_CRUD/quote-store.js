@@ -1,4 +1,4 @@
-function createQuoteStore(pool, invitations) {
+function createQuoteStore(pool, invitations, rfqs) {
     async function versions(invitationId, connection = pool) {
         const [rows] = await connection.execute(`SELECT q.*, freight.amount AS freight, tax.amount AS tax
             FROM quote_version AS q
@@ -79,11 +79,71 @@ function createQuoteStore(pool, invitations) {
             JOIN supplier AS s ON s.company_id = i.supplier_company_id
             LEFT JOIN quote_charge AS freight ON freight.quote_version_id = q.quote_version_id AND freight.charge_type = 'FREIGHT'
             LEFT JOIN quote_charge AS tax ON tax.quote_version_id = q.quote_version_id AND tax.charge_type = 'TAX'
-            ORDER BY s.supplier_name, q.quote_version_id`, [rfqId]);
+            ORDER BY (delivered_total IS NULL OR changed_items OR outside_window OR is_expired OR is_revoked),
+                delivered_total IS NULL, delivered_total, s.supplier_name, q.quote_version_id`, [rfqId]);
         return rows;
     }
 
-    return { versions, lines, submit, received };
+    async function getForBuyer(rfqId, versionId) {
+        const [[quote]] = await pool.execute(`SELECT q.*, s.supplier_name, freight.amount AS freight, tax.amount AS tax,
+                q.version_no = (SELECT MAX(version_no) FROM quote_version WHERE invitation_id = q.invitation_id) AS is_latest,
+                (q.valid_through < UTC_DATE() OR i.revoked_at IS NOT NULL) AS unavailable
+            FROM invitation AS i JOIN quote_version AS q ON q.invitation_id = i.invitation_id
+            JOIN supplier AS s ON s.company_id = i.supplier_company_id
+            LEFT JOIN quote_charge AS freight ON freight.quote_version_id = q.quote_version_id AND freight.charge_type = 'FREIGHT'
+            LEFT JOIN quote_charge AS tax ON tax.quote_version_id = q.quote_version_id AND tax.charge_type = 'TAX'
+            WHERE i.rfq_id = ? AND q.quote_version_id = ?`, [rfqId, versionId]);
+        if (!quote) return null;
+        const [items] = await pool.execute(`SELECT item.line_no, item.material_name, item.specification_text, item.requested_quantity,
+                l.offered_specification, l.quoted_quantity, l.unit_price, l.quoted_quantity * l.unit_price AS line_total, u.unit_code
+            FROM quote_line AS l JOIN rfq_item AS item ON item.rfq_item_id = l.rfq_item_id
+            JOIN unit AS u ON u.unit_id = l.unit_id WHERE l.quote_version_id = ? ORDER BY item.line_no`, [versionId]);
+        return { ...quote, items, selectable: quote.is_latest && !quote.unavailable && quote.freight !== null && quote.tax !== null };
+    }
+
+    async function selection(rfqId) {
+        const [[row]] = await pool.execute(`SELECT q.quote_version_id, q.version_no, s.supplier_name, a.selection_reason,
+                q.version_no < (SELECT MAX(version_no) FROM quote_version WHERE invitation_id = q.invitation_id) AS superseded
+            FROM rfq_selection AS a JOIN quote_version AS q ON q.quote_version_id = a.quote_version_id
+            JOIN invitation AS i ON i.invitation_id = q.invitation_id
+            JOIN supplier AS s ON s.company_id = i.supplier_company_id WHERE a.rfq_id = ?`, [rfqId]);
+        return row;
+    }
+
+    async function select(buyerId, rfqId, versionId, reason) {
+        const connection = await pool.getConnection();
+        try {
+            await connection.beginTransaction();
+            const rfq = await rfqs.getRfq(buyerId, rfqId, connection, true);
+            if (!rfq || rfq.status !== 'SENT') {
+                await connection.rollback();
+                return false;
+            }
+            // A supplier locks the same invitation when publishing a new version.
+            const [[quote]] = await connection.execute(`SELECT q.invitation_id, q.version_no,
+                    q.valid_through >= UTC_DATE() AND i.revoked_at IS NULL AS available
+                FROM invitation AS i JOIN quote_version AS q ON q.invitation_id = i.invitation_id
+                WHERE i.rfq_id = ? AND q.quote_version_id = ? FOR UPDATE OF i`, [rfqId, versionId]);
+            const [latest] = quote?.available ? await versions(quote.invitation_id, connection) : [];
+            if (!latest || latest.quote_version_id !== versionId || latest.freight === null || latest.tax === null) {
+                await connection.rollback();
+                return false;
+            }
+            await connection.execute(`INSERT INTO rfq_selection (rfq_id, quote_version_id, selected_by_user_id, selection_reason, selected_at)
+                VALUES (?, ?, ?, ?, UTC_TIMESTAMP()) AS selected
+                ON DUPLICATE KEY UPDATE quote_version_id = selected.quote_version_id, selected_by_user_id = selected.selected_by_user_id,
+                    selection_reason = selected.selection_reason, selected_at = selected.selected_at`, [rfqId, versionId, buyerId, reason]);
+            await connection.commit();
+            return true;
+        } catch (error) {
+            await connection.rollback();
+            throw error;
+        } finally {
+            connection.release();
+        }
+    }
+
+    return { versions, lines, submit, received, getForBuyer, selection, select };
 }
 
 module.exports = { createQuoteStore };

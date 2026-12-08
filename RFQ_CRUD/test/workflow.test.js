@@ -65,6 +65,7 @@ after(async () => {
     if (!pool) return;
     try {
         if (buyer) {
+            await pool.execute('DELETE FROM rfq_selection WHERE selected_by_user_id = ?', [buyer.id]);
             await pool.execute(`DELETE q FROM quote_version AS q JOIN invitation AS i ON i.invitation_id = q.invitation_id
                 WHERE i.sent_by_user_id = ?`, [buyer.id]);
             await pool.execute('DELETE FROM invitation WHERE sent_by_user_id = ?', [buyer.id]);
@@ -175,13 +176,36 @@ test('two suppliers submit private versioned quotes and the contractor compares 
     const detail = await (await call(rfq, { user: buyer })).text();
     assert.match(detail, /Received quotes/);
     assert.match(detail, /TWD 136\.36/);
-    assert.match(detail, /TWD 0\.0000/);
+    assert.match(detail, /TWD 0\.00/);
     assert.match(detail, /Incomplete costs/);
     assert.match(detail, /Outside the requested delivery window/);
     assert.match(detail, /An offered specification or quantity differs from the request/);
     assert.doesNotMatch(detail, /TWD 126\.36/);
 
+    const [versions] = await pool.execute(`SELECT q.quote_version_id, q.version_no, i.supplier_company_id
+        FROM quote_version AS q JOIN invitation AS i ON i.invitation_id = q.invitation_id WHERE i.rfq_id = ?`, [rfqId]);
+    const reviewPath = (supplier, version) => `${rfq}/quotes/${versions.find(row =>
+        row.supplier_company_id === supplier.companyId && row.version_no === version).quote_version_id}`;
+    const latestA = reviewPath(supplierA, 2);
+    assert.match(await (await call(latestA, { user: buyer })).text(), /11\.1234/);
+    assert.equal((await call(`${reviewPath(supplierA, 1)}/select`, { user: buyer, data: { reason: 'Old offer' } })).status, 409);
+    assert.equal((await call(`${reviewPath(supplierB, 1)}/select`, { user: buyer, data: { reason: 'Incomplete offer' } })).status, 409);
+    assert.equal((await call(`${latestA}/select`, { user: buyer, data: { reason: '' } })).status, 422);
+    assert.equal((await call(`${latestA}/select`, { user: buyer, data: { reason: 'Complete cost and on-time delivery' } })).status, 303);
+    assert.match(await (await call(rfq, { user: buyer })).text(), /Complete cost and on-time delivery/);
+    assert.equal((await call(aPath, { user: supplierA, data: { ...revision, base_version: 2 } })).status, 303);
+    assert.match(await (await call(rfq, { user: buyer })).text(), /The supplier has submitted a newer version/);
+
     await pool.execute(`UPDATE invitation SET expires_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 SECOND)
         WHERE rfq_id = ? AND supplier_company_id = ?`, [rfqId, supplierB.companyId]);
     assert.equal((await call(bPath, { user: supplierB, data: { ...alternative, base_version: 1 } })).status, 404);
+});
+
+test('sign-out invalidates the existing session', async () => {
+    const response = await call('/sign-out', { user: buyer, data: {} });
+    assert.equal(response.status, 303);
+    assert.equal(response.headers.get('location'), '/sign-in');
+    const withOldCookie = await call(rfqs, { user: buyer });
+    assert.equal(withOldCookie.status, 303);
+    assert.equal(withOldCookie.headers.get('location'), '/sign-in');
 });
