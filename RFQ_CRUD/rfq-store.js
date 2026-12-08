@@ -46,6 +46,20 @@ function createRfqStore(pool) {
                 FROM rfq AS r LEFT JOIN jobsite AS j ON j.jobsite_id = r.jobsite_id
                 WHERE ${buyerScope} ORDER BY r.rfq_id DESC`, [buyerId]);
         },
+        listDashboardRfqs(buyerId) {
+            return rows(`SELECT r.rfq_id, r.rfq_number, j.site_name, r.status, selection.quote_version_id,
+                    CASE
+                        WHEN r.status = 'DRAFT' THEN 'draft'
+                        WHEN selection.quote_version_id IS NOT NULL THEN 'selected'
+                        WHEN EXISTS (SELECT 1 FROM invitation AS i JOIN quote_version AS q ON q.invitation_id = i.invitation_id
+                            WHERE i.rfq_id = r.rfq_id) THEN 'review'
+                        ELSE 'awaiting'
+                    END AS queue
+                FROM rfq AS r
+                LEFT JOIN jobsite AS j ON j.jobsite_id = r.jobsite_id
+                LEFT JOIN rfq_selection AS selection ON selection.rfq_id = r.rfq_id
+                WHERE ${buyerScope} AND r.status IN ('DRAFT', 'SENT') ORDER BY r.rfq_id DESC`, [buyerId]);
+        },
         listSites(buyerId) {
             return rows(`SELECT j.jobsite_id, j.site_name FROM jobsite AS j
                 JOIN buyer_jobsite AS b ON b.jobsite_id = j.jobsite_id

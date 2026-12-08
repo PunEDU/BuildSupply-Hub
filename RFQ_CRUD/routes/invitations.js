@@ -15,6 +15,14 @@ function createInvitationRouter(store, quotes) {
     router.get('/', async (req, res) => {
         res.render('invitation-list', { title: 'RFQ invitations', invitations: await store.list(req.user.supplier_company_id) });
     });
+    router.get('/:submittedId/history', async (req, res) => {
+        const id = positiveId(req.params.submittedId);
+        const invitation = id && await store.getSubmittedInvitation(req.user.supplier_company_id, id);
+        if (!invitation) return missing(res);
+        return res.render('invitation-history', {
+            title: 'Quotation history', invitation, versions: await quotes.versions(id),
+        });
+    });
     router.get('/:invitationId', async (req, res) => {
         const invitation = req.invitation;
         const [items, versions] = await Promise.all([store.listItems(invitation.rfq_id), quotes.versions(invitation.invitation_id)]);

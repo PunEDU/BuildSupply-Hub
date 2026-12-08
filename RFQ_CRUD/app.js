@@ -8,6 +8,7 @@ const { createAccounts, requireRole } = require('./accounts');
 const { createInvitationStore } = require('./invitation-store');
 const { createInvitationRouter } = require('./routes/invitations');
 const { createQuoteStore } = require('./quote-store');
+const { createWorkspaces } = require('./routes/workspaces');
 
 function formatMoney(value) {
     const [whole, fraction = ''] = String(value).split('.');
@@ -45,11 +46,12 @@ function createApp(pool) {
     app.get('/sign-in', (req, res) => req.user ? res.redirect('/') : res.render('sign-in', { title: 'Sign in' }));
     app.post('/sign-in', accounts.signIn);
     app.post('/sign-out', accounts.signOut);
-    app.get('/contractor', requireRole('CONTRACTOR'), (_req, res) => res.render('workspace', { title: 'Contractor workspace' }));
-    app.get('/supplier', requireRole('SUPPLIER'), (_req, res) => res.render('workspace', { title: 'Supplier workspace' }));
     const invitations = createInvitationStore(pool);
     const rfqs = createRfqStore(pool);
     const quotes = createQuoteStore(pool, invitations, rfqs);
+    const workspace = createWorkspaces(rfqs, invitations);
+    app.get('/contractor', requireRole('CONTRACTOR'), workspace.contractor);
+    app.get('/supplier', requireRole('SUPPLIER'), workspace.supplier);
     app.use('/contractor/rfqs', requireRole('CONTRACTOR'), createRfqRouter(rfqs, quotes));
     app.use('/supplier/invitations', requireRole('SUPPLIER'), createInvitationRouter(invitations, quotes));
     app.use((_req, res) => res.status(404).render('message', { title: 'Page not found' }));

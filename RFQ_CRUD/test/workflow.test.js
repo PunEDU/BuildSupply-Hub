@@ -88,6 +88,12 @@ async function createRfq(fields) {
 const delivery = { requested_delivery_start: '2026-12-18T09:00', requested_delivery_end: '2026-12-18T12:00' };
 const sendFields = companies => new URLSearchParams([['lock_version', '1'], ...companies.map(id => ['supplier', id])]);
 
+function queue(html, id) {
+    const start = html.indexOf(`aria-labelledby="${id}"`);
+    assert.notEqual(start, -1, `Dashboard queue ${id} exists`);
+    return html.slice(start, html.indexOf('</section>', start));
+}
+
 test('sign-in and role menus guard the shared workspace', async () => {
     const anonymous = await call(rfqs);
     assert.equal(anonymous.status, 303);
@@ -102,6 +108,7 @@ test('sign-in and role menus guard the shared workspace', async () => {
 test('sending requires complete draft data and creates one private invitation', async () => {
     const [supplierA, supplierB] = suppliers;
     const empty = await createRfq({});
+    assert(queue(await (await call('/contractor', { user: buyer })).text(), 'draft-rfqs').includes(`href="${empty}"`));
     const incomplete = await call(`${empty}/send`, { user: buyer, data: sendFields([supplierA.companyId]) });
     assert.equal(incomplete.status, 422);
     assert.match(await incomplete.text(), /Choose a jobsite/);
@@ -126,6 +133,9 @@ test('sending requires complete draft data and creates one private invitation', 
     const [rows] = await pool.execute('SELECT invitation_id FROM invitation WHERE rfq_id = ?', [rfqId]);
     assert.equal(rows.length, 1);
     const invitedRfq = `${invitations}/${rows[0].invitation_id}`;
+    assert(queue(await (await call('/contractor', { user: buyer })).text(), 'awaiting-quotes').includes(`href="${rfq}"`));
+    assert(queue(await (await call('/supplier', { user: supplierA })).text(), 'invitations-to-answer').includes(`href="${invitedRfq}"`));
+    assert(!(await (await call('/supplier', { user: supplierB })).text()).includes(`href="${invitedRfq}"`));
     assert.match(await (await call(invitedRfq, { user: supplierA })).text(), /Concrete/);
     assert.match(await (await call(invitations, { user: supplierA })).text(), new RegExp(invitedRfq));
     assert.equal((await call(invitedRfq, { user: supplierB })).status, 404);
@@ -163,6 +173,13 @@ test('two suppliers submit private versioned quotes and the contractor compares 
     assert.match(await invalid.text(), /positive quantity/);
     const submitted = await call(aPath, { user: supplierA, data: baseOffer });
     assert.equal(submitted.status, 303);
+    const inviteUrl = submitted.headers.get('location');
+    const supplierDashboard = await (await call('/supplier', { user: supplierA })).text();
+    assert(queue(supplierDashboard, 'submitted-quotes').includes(`href="${inviteUrl}"`));
+    assert(!queue(supplierDashboard, 'invitations-to-answer').includes(`href="${inviteUrl}"`));
+    const contractorDashboard = await (await call('/contractor', { user: buyer })).text();
+    assert(queue(contractorDashboard, 'ready-to-review').includes(`href="${rfq}#quotes-heading"`));
+    assert(!queue(contractorDashboard, 'awaiting-quotes').includes(`href="${rfq}"`));
     assert.equal((await call(aPath, { user: supplierA, data: baseOffer })).status, 409);
     const revision = { ...baseOffer, base_version: 1, [`unit_price_${itemId}`]: '11.1234' };
     assert.equal((await call(aPath, { user: supplierA, data: revision })).status, 303);
@@ -193,12 +210,17 @@ test('two suppliers submit private versioned quotes and the contractor compares 
     assert.equal((await call(`${latestA}/select`, { user: buyer, data: { reason: '' } })).status, 422);
     assert.equal((await call(`${latestA}/select`, { user: buyer, data: { reason: 'Complete cost and on-time delivery' } })).status, 303);
     assert.match(await (await call(rfq, { user: buyer })).text(), /Complete cost and on-time delivery/);
+    assert(queue(await (await call('/contractor', { user: buyer })).text(), 'selected-quotes').includes(`href="${latestA}"`));
     assert.equal((await call(aPath, { user: supplierA, data: { ...revision, base_version: 2 } })).status, 303);
     assert.match(await (await call(rfq, { user: buyer })).text(), /The supplier has submitted a newer version/);
 
     await pool.execute(`UPDATE invitation SET expires_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 SECOND)
         WHERE rfq_id = ? AND supplier_company_id = ?`, [rfqId, supplierB.companyId]);
     assert.equal((await call(bPath, { user: supplierB, data: { ...alternative, base_version: 1 } })).status, 404);
+    const archivePath = bPath.replace(/\/quote$/, '/history');
+    assert(queue(await (await call('/supplier', { user: supplierB })).text(), 'submitted-quotes').includes(`href="${archivePath}"`));
+    assert.match(await (await call(archivePath, { user: supplierB })).text(), /Version 1/);
+    assert.equal((await call(archivePath, { user: supplierA })).status, 404);
 });
 
 test('sign-out invalidates the existing session', async () => {
