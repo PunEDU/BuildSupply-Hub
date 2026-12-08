@@ -63,4 +63,4 @@ function itemInput(body, units) {
     };
 }
 
-module.exports = { positiveId, rfqInput, itemInput };
+module.exports = { positiveId, validLocalDate, rfqInput, itemInput };

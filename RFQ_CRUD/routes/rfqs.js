@@ -10,7 +10,7 @@ function dateInput(value) {
     return value ? value.slice(0, 16).replace(' ', 'T') : '';
 }
 
-function createRfqRouter(store) {
+function createRfqRouter(store, quotes) {
     const router = express.Router();
     router.use((_req, res, next) => {
         res.set('Cache-Control', 'no-store').vary('HX-Request');
@@ -41,10 +41,11 @@ function createRfqRouter(store) {
         const rfq = req.rfq;
         const fragment = options.fragment && req.get('HX-Request') === 'true';
         const isDraft = rfq.status === 'DRAFT';
-        const [items, units, suppliers, invitations] = await Promise.all([
+        const [items, units, suppliers, invitations, receivedQuotes] = await Promise.all([
             store.listItems(rfq.rfq_id), store.listUnits(),
             !fragment && isDraft ? store.listSuppliers() : [],
             !fragment && !isDraft ? store.listInvitedSuppliers(rfq.rfq_id) : [],
+            !fragment && !isDraft ? quotes.received(rfq.rfq_id) : [],
         ]);
         const editing = options.editId ? items.find(item => item.rfq_item_id === options.editId) : null;
         if (options.editId && !editing) return missing(res);
@@ -61,6 +62,7 @@ function createRfqRouter(store) {
             suppliers: suppliers.map(supplier => ({ ...supplier, selected: options.selected?.includes(supplier.company_id) })),
             invitations,
             sendError: options.sendError,
+            receivedQuotes,
         };
         res.status(options.status || 200);
         if (fragment) {

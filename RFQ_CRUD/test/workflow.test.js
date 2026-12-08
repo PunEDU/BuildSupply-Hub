@@ -65,6 +65,8 @@ after(async () => {
     if (!pool) return;
     try {
         if (buyer) {
+            await pool.execute(`DELETE q FROM quote_version AS q JOIN invitation AS i ON i.invitation_id = q.invitation_id
+                WHERE i.sent_by_user_id = ?`, [buyer.id]);
             await pool.execute('DELETE FROM invitation WHERE sent_by_user_id = ?', [buyer.id]);
             await pool.execute('DELETE FROM rfq WHERE created_by_user_id = ?', [buyer.id]);
             await pool.execute('DELETE FROM buyer_jobsite WHERE buyer_id = ?', [buyer.id]);
@@ -129,4 +131,57 @@ test('sending requires complete draft data and creates one private invitation', 
     assert.doesNotMatch(await (await call(invitations, { user: supplierB })).text(), new RegExp(invitedRfq));
     assert.equal((await call(`${rfq}/delete`, { user: buyer, data: { lock_version: 2 } })).status, 409);
     assert.equal((await call(`${rfq}/items`, { user: buyer, data: { material_name: 'Sand' } })).status, 409);
+});
+
+test('two suppliers submit private versioned quotes and the contractor compares complete costs and timing', async () => {
+    const [supplierA, supplierB] = suppliers;
+    const rfq = await createRfq({ ...delivery, jobsite_id: siteId });
+    const rfqId = Number(rfq.split('/').at(-1));
+    const material = { material_name: 'Portland cement', specification_text: 'Type I', requested_quantity: 10, unit_id: unitId };
+    assert.equal((await call(`${rfq}/items`, { user: buyer, data: material })).status, 303);
+    const [[item]] = await pool.execute('SELECT rfq_item_id FROM rfq_item WHERE rfq_id = ?', [rfqId]);
+    const itemId = item.rfq_item_id;
+    assert.equal((await call(`${rfq}/send`, { user: buyer, data: sendFields(suppliers.map(s => s.companyId)) })).status, 303);
+
+    const [invited] = await pool.execute('SELECT invitation_id, supplier_company_id FROM invitation WHERE rfq_id = ?', [rfqId]);
+    const offerPath = supplier => `${invitations}/${invited.find(row => row.supplier_company_id === supplier.companyId).invitation_id}/quote`;
+    const aPath = offerPath(supplierA);
+    const bPath = offerPath(supplierB);
+    const form = await call(aPath, { user: supplierA });
+    assert.equal(form.status, 200);
+    assert.match(await form.text(), /Portland cement/);
+    assert.equal((await call(aPath, { user: supplierB })).status, 404);
+
+    const baseOffer = {
+        base_version: 0, freight: '25.1250', tax: '0', tax_basis_text: 'Explicit zero tax for this example', valid_through: '2099-12-30',
+        promised_delivery_start: delivery.requested_delivery_start, promised_delivery_end: delivery.requested_delivery_end,
+        [`offered_specification_${itemId}`]: 'Type I', [`quantity_${itemId}`]: '10.0000', [`unit_price_${itemId}`]: '10.1234',
+    };
+    const invalid = await call(aPath, { user: supplierA, data: { ...baseOffer, [`quantity_${itemId}`]: '0' } });
+    assert.equal(invalid.status, 422);
+    assert.match(await invalid.text(), /positive quantity/);
+    const submitted = await call(aPath, { user: supplierA, data: baseOffer });
+    assert.equal(submitted.status, 303);
+    assert.equal((await call(aPath, { user: supplierA, data: baseOffer })).status, 409);
+    const revision = { ...baseOffer, base_version: 1, [`unit_price_${itemId}`]: '11.1234' };
+    assert.equal((await call(aPath, { user: supplierA, data: revision })).status, 303);
+    const history = await (await call(submitted.headers.get('location'), { user: supplierA })).text();
+    assert.match(history, /Version 1/);
+    assert.match(history, /Version 2/);
+
+    const alternative = { ...baseOffer, freight: '', [`offered_specification_${itemId}`]: 'Type II',
+        promised_delivery_start: '2026-12-18T13:00', promised_delivery_end: '2026-12-18T14:00' };
+    assert.equal((await call(bPath, { user: supplierB, data: alternative })).status, 303);
+    const detail = await (await call(rfq, { user: buyer })).text();
+    assert.match(detail, /Received quotes/);
+    assert.match(detail, /TWD 136\.36/);
+    assert.match(detail, /TWD 0\.0000/);
+    assert.match(detail, /Incomplete costs/);
+    assert.match(detail, /Outside the requested delivery window/);
+    assert.match(detail, /An offered specification or quantity differs from the request/);
+    assert.doesNotMatch(detail, /TWD 126\.36/);
+
+    await pool.execute(`UPDATE invitation SET expires_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 SECOND)
+        WHERE rfq_id = ? AND supplier_company_id = ?`, [rfqId, supplierB.companyId]);
+    assert.equal((await call(bPath, { user: supplierB, data: { ...alternative, base_version: 1 } })).status, 404);
 });

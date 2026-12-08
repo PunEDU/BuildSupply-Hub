@@ -1,0 +1,69 @@
+<a class="back-link" href="/supplier/invitations/{{invitation.invitation_id}}">← {{invitation.rfq_number}}</a>
+<h1 class="mt-3 mb-4">Quote editor</h1>
+<form action="/supplier/invitations/{{invitation.invitation_id}}/quote" method="post">
+    <input type="hidden" name="base_version" value="{{version}}">
+    <section class="surface p-3 p-md-4 mb-4" aria-labelledby="prices-heading">
+        <h2 id="prices-heading" class="h5">Material prices in TWD</h2>
+        {{#if errors.lines}}<p class="alert alert-danger" role="alert">{{errors.lines}}</p>{{/if}}
+        {{#each lines}}
+        <fieldset class="border-top pt-3 mt-3">
+            <legend class="h6">Line {{line_no}} · {{material_name}}</legend>
+            <p class="small text-secondary mb-2">Requested {{requested_quantity}} {{unit_code}} · {{specification_text}}</p>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="spec-{{rfq_item_id}}">Offered specification for line {{line_no}}</label>
+                    <input class="form-control" id="spec-{{rfq_item_id}}" name="offered_specification_{{rfq_item_id}}" value="{{offered_specification}}" maxlength="500" required {{#if lineErrors.specification}}aria-invalid="true"{{/if}}>
+                    {{#if lineErrors.specification}}<p class="field-error">{{lineErrors.specification}}</p>{{/if}}
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label" for="qty-{{rfq_item_id}}">Quantity for line {{line_no}}</label>
+                    <input class="form-control" id="qty-{{rfq_item_id}}" name="quantity_{{rfq_item_id}}" type="number" min="0.0001" max="9999999999.9999" step="0.0001" value="{{quoted_quantity}}" required {{#if lineErrors.quantity}}aria-invalid="true"{{/if}}>
+                    {{#if lineErrors.quantity}}<p class="field-error">{{lineErrors.quantity}}</p>{{/if}}
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label" for="price-{{rfq_item_id}}">Unit price for line {{line_no}}</label>
+                    <input class="form-control" id="price-{{rfq_item_id}}" name="unit_price_{{rfq_item_id}}" type="number" min="0" max="9999999999.9999" step="0.0001" value="{{unit_price}}" required {{#if lineErrors.price}}aria-invalid="true"{{/if}}>
+                    {{#if lineErrors.price}}<p class="field-error">{{lineErrors.price}}</p>{{/if}}
+                </div>
+            </div>
+        </fieldset>
+        {{/each}}
+    </section>
+    <section class="surface p-3 p-md-4 mb-4" aria-labelledby="terms-heading">
+        <h2 id="terms-heading" class="h5">Delivery and charges</h2>
+        <p class="small text-secondary">Enter delivery times in the jobsite’s local time. Enter zero for a charge only when the amount is confirmed to be zero.</p>
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <label class="form-label" for="freight">Freight (TWD)</label>
+                <input class="form-control" id="freight" name="freight" type="number" min="0" max="9999999999.9999" step="0.0001" value="{{values.freight}}" placeholder="Unknown" {{#if errors.freight}}aria-invalid="true"{{/if}}>
+                {{#if errors.freight}}<p class="field-error">{{errors.freight}}</p>{{/if}}
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label" for="tax">Tax (TWD)</label>
+                <input class="form-control" id="tax" name="tax" type="number" min="0" max="9999999999.9999" step="0.0001" value="{{values.tax}}" placeholder="Unknown" {{#if errors.tax}}aria-invalid="true"{{/if}}>
+                {{#if errors.tax}}<p class="field-error">{{errors.tax}}</p>{{/if}}
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="tax-basis">Tax basis</label>
+                <input class="form-control" id="tax-basis" name="tax_basis_text" value="{{values.tax_basis_text}}" maxlength="255" {{#if errors.tax_basis_text}}aria-invalid="true"{{/if}}>
+                {{#if errors.tax_basis_text}}<p class="field-error">{{errors.tax_basis_text}}</p>{{/if}}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="quote-start">Promised delivery start</label>
+                <input class="form-control" id="quote-start" name="promised_delivery_start" type="datetime-local" value="{{values.promised_delivery_start}}" required {{#if errors.promised_delivery_start}}aria-invalid="true"{{/if}}>
+                {{#if errors.promised_delivery_start}}<p class="field-error">{{errors.promised_delivery_start}}</p>{{/if}}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="quote-end">Promised delivery end</label>
+                <input class="form-control" id="quote-end" name="promised_delivery_end" type="datetime-local" value="{{values.promised_delivery_end}}" required {{#if errors.promised_delivery_end}}aria-invalid="true"{{/if}}>
+                {{#if errors.promised_delivery_end}}<p class="field-error">{{errors.promised_delivery_end}}</p>{{/if}}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="valid-through">Valid through (UTC date)</label>
+                <input class="form-control" id="valid-through" name="valid_through" type="date" value="{{values.valid_through}}" required {{#if errors.valid_through}}aria-invalid="true"{{/if}}>
+                {{#if errors.valid_through}}<p class="field-error">{{errors.valid_through}}</p>{{/if}}
+            </div>
+        </div>
+    </section>
+    <button class="btn btn-primary" type="submit">Submit quotation</button>
+</form>

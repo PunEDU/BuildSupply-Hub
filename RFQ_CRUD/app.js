@@ -7,6 +7,7 @@ const { createRfqRouter } = require('./routes/rfqs');
 const { createAccounts, requireRole } = require('./accounts');
 const { createInvitationStore } = require('./invitation-store');
 const { createInvitationRouter } = require('./routes/invitations');
+const { createQuoteStore } = require('./quote-store');
 
 function createApp(pool) {
     const app = express();
@@ -38,8 +39,10 @@ function createApp(pool) {
     app.post('/sign-out', accounts.signOut);
     app.get('/contractor', requireRole('CONTRACTOR'), (_req, res) => res.render('workspace', { title: 'Contractor workspace' }));
     app.get('/supplier', requireRole('SUPPLIER'), (_req, res) => res.render('workspace', { title: 'Supplier workspace' }));
-    app.use('/contractor/rfqs', requireRole('CONTRACTOR'), createRfqRouter(createRfqStore(pool)));
-    app.use('/supplier/invitations', requireRole('SUPPLIER'), createInvitationRouter(createInvitationStore(pool)));
+    const invitations = createInvitationStore(pool);
+    const quotes = createQuoteStore(pool, invitations);
+    app.use('/contractor/rfqs', requireRole('CONTRACTOR'), createRfqRouter(createRfqStore(pool), quotes));
+    app.use('/supplier/invitations', requireRole('SUPPLIER'), createInvitationRouter(invitations, quotes));
     app.use((_req, res) => res.status(404).render('message', { title: 'Page not found' }));
     app.use((error, _req, res, next) => {
         if (res.headersSent) return next(error);
@@ -53,7 +56,7 @@ function createApp(pool) {
 if (require.main === module) {
     const pool = createPool();
     const port = Number(process.env.PORT || 3104);
-    pool.query('SELECT user_id FROM app_user LIMIT 1').then(() => {
+    pool.query('SELECT quote_version_id FROM quote_version LIMIT 1').then(() => {
         const server = createApp(pool).listen(port, '127.0.0.1', () => {
             console.log(`BuildSupply Hub: http://127.0.0.1:${port}/`);
         });
