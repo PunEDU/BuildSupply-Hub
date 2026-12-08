@@ -1,0 +1,40 @@
+<a class="back-link" href="/supplier/invitations">← RFQ invitations</a>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3 mb-4">
+    <h1 class="rfq-number mb-0">{{invitation.rfq_number}}</h1>
+    <a class="btn btn-primary" href="/supplier/invitations/{{invitation.invitation_id}}/quote">{{#if versions}}Revise quotation{{else}}Create quotation{{/if}}</a>
+</div>
+<section class="surface p-3 p-md-4 mb-4" aria-labelledby="invitation-delivery">
+    <h2 id="invitation-delivery" class="h5">Delivery details</h2>
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Jobsite</dt><dd class="col-sm-8">{{invitation.site_name}}</dd>
+        <dt class="col-sm-4">Delivery address</dt><dd class="col-sm-8">{{#if invitation.delivery_address_text}}{{invitation.delivery_address_text}}{{else}}—{{/if}}</dd>
+        <dt class="col-sm-4">Requested window</dt><dd class="col-sm-8">{{invitation.requested_delivery_start}} to {{invitation.requested_delivery_end}}</dd>
+        <dt class="col-sm-4">Invitation expires (UTC)</dt><dd class="col-sm-8 mb-0">{{invitation.expires_at}}</dd>
+    </dl>
+</section>
+{{#if versions}}
+<section class="surface p-3 p-md-4 mt-4" aria-labelledby="quoted-versions">
+    <h2 id="quoted-versions" class="h5">Submitted versions</h2>
+    <ul class="list-group list-group-flush">
+        {{#each versions}}
+        <li class="list-group-item px-0">Version {{version_no}} · Submitted {{submitted_at}} UTC · Valid through {{valid_through}}</li>
+        {{/each}}
+    </ul>
+</section>
+{{/if}}
+<section class="surface p-3 p-md-4" aria-labelledby="invitation-materials">
+    <h2 id="invitation-materials" class="h5">Requested materials</h2>
+    <div class="table-responsive">
+        <table class="table materials-table align-middle mb-0">
+            <thead><tr><th scope="col">Line</th><th scope="col">Material</th><th scope="col">Quantity</th><th scope="col">Unit</th></tr></thead>
+            <tbody>
+                {{#each items}}
+                <tr>
+                    <td>{{line_no}}</td><th scope="row" class="material-text">{{material_name}}<span class="d-block small text-secondary fw-normal">{{specification_text}}</span></th>
+                    <td>{{requested_quantity}}</td><td>{{unit_code}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</section>

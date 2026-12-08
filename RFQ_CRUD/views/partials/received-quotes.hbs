@@ -1,0 +1,39 @@
+{{#unless isDraft}}
+<section class="mt-4" aria-labelledby="quotes-heading">
+    <h2 class="h5 mb-3" id="quotes-heading">Received quotes</h2>
+    {{#if quoteSelection}}
+    <div class="surface p-3 mb-3">
+        <strong>Selected quotation</strong>
+        <a href="{{rfqPath}}/quotes/{{quoteSelection.quote_version_id}}">{{quoteSelection.supplier_name}} · Version {{quoteSelection.version_no}}</a>
+        <p class="mb-0">{{quoteSelection.selection_reason}}</p>
+        {{#if quoteSelection.superseded}}<p class="text-danger small mb-0">The supplier has submitted a newer version. Review it before making a purchase.</p>{{/if}}
+    </div>
+    {{/if}}
+    {{#if receivedQuotes}}
+    <div class="row row-cols-1 row-cols-lg-2 g-3">
+        {{#each receivedQuotes}}
+        <div class="col">
+            <article class="surface h-100 p-3 p-md-4">
+                <h3 class="h6 mb-1">{{supplier_name}}</h3>
+                <p class="small text-secondary">Version {{version_no}} · Valid through {{valid_through}} UTC</p>
+                <dl class="row mb-0">
+                    <dt class="col-sm-6">Material subtotal</dt><dd class="col-sm-6">{{currency_code}} {{money materials_total}}</dd>
+                    <dt class="col-sm-6">Freight</dt><dd class="col-sm-6">{{#if freight}}{{currency_code}} {{money freight}}{{else}}Unknown{{/if}}</dd>
+                    <dt class="col-sm-6">Tax</dt><dd class="col-sm-6">{{#if tax}}{{currency_code}} {{money tax}}{{else}}Unknown{{/if}}{{#if tax_basis_text}}<span class="d-block small text-secondary">{{tax_basis_text}}</span>{{/if}}</dd>
+                    <dt class="col-sm-6">Delivered total</dt><dd class="col-sm-6 fw-semibold">{{#if delivered_total}}{{currency_code}} {{money delivered_total}}{{else}}Incomplete costs{{/if}}</dd>
+                    <dt class="col-12">Promised window</dt><dd class="col-12">{{promised_delivery_start}} to {{promised_delivery_end}}</dd>
+                </dl>
+                {{#if outside_window}}<p class="text-danger small mb-1">Outside the requested delivery window</p>{{/if}}
+                {{#if changed_items}}<p class="text-danger small mb-1">An offered specification or quantity differs from the request</p>{{/if}}
+                {{#if is_expired}}<p class="text-danger small mb-1">Expired quotation</p>{{/if}}
+                {{#if is_revoked}}<p class="text-danger small mb-1">Invitation revoked</p>{{/if}}
+                <a class="btn btn-outline-secondary btn-sm mt-2" href="{{../rfqPath}}/quotes/{{quote_version_id}}">View quotation</a>
+            </article>
+        </div>
+        {{/each}}
+    </div>
+    {{else}}
+    <p class="surface p-3 text-secondary mb-0">No supplier has submitted a quotation yet.</p>
+    {{/if}}
+</section>
+{{/unless}}

@@ -1,0 +1,22 @@
+<a class="back-link" href="/supplier">← Supplier workspace</a>
+<h1 class="mt-3 mb-4">RFQ invitations</h1>
+<div class="surface overflow-hidden">
+    {{#if invitations}}
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th scope="col">RFQ number</th><th scope="col">Jobsite</th><th scope="col">Requested delivery window</th></tr></thead>
+            <tbody>
+                {{#each invitations}}
+                <tr>
+                    <th scope="row"><a href="/supplier/invitations/{{invitation_id}}">{{rfq_number}}</a></th>
+                    <td>{{site_name}}</td>
+                    <td>{{requested_delivery_start}} to {{requested_delivery_end}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+    <p class="text-secondary p-4 mb-0">You have no active RFQ invitations.</p>
+    {{/if}}
+</div>
