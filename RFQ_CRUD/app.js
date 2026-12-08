@@ -5,6 +5,8 @@ const { createPool } = require('./db');
 const { createRfqStore } = require('./rfq-store');
 const { createRfqRouter } = require('./routes/rfqs');
 const { createAccounts, requireRole } = require('./accounts');
+const { createInvitationStore } = require('./invitation-store');
+const { createInvitationRouter } = require('./routes/invitations');
 
 function createApp(pool) {
     const app = express();
@@ -37,6 +39,7 @@ function createApp(pool) {
     app.get('/contractor', requireRole('CONTRACTOR'), (_req, res) => res.render('workspace', { title: 'Contractor workspace' }));
     app.get('/supplier', requireRole('SUPPLIER'), (_req, res) => res.render('workspace', { title: 'Supplier workspace' }));
     app.use('/contractor/rfqs', requireRole('CONTRACTOR'), createRfqRouter(createRfqStore(pool)));
+    app.use('/supplier/invitations', requireRole('SUPPLIER'), createInvitationRouter(createInvitationStore(pool)));
     app.use((_req, res) => res.status(404).render('message', { title: 'Page not found' }));
     app.use((error, _req, res, next) => {
         if (res.headersSent) return next(error);

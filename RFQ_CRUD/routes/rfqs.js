@@ -39,7 +39,13 @@ function createRfqRouter(store) {
 
     async function detail(req, res, options = {}) {
         const rfq = req.rfq;
-        const [items, units] = await Promise.all([store.listItems(rfq.rfq_id), store.listUnits()]);
+        const fragment = options.fragment && req.get('HX-Request') === 'true';
+        const isDraft = rfq.status === 'DRAFT';
+        const [items, units, suppliers, invitations] = await Promise.all([
+            store.listItems(rfq.rfq_id), store.listUnits(),
+            !fragment && isDraft ? store.listSuppliers() : [],
+            !fragment && !isDraft ? store.listInvitedSuppliers(rfq.rfq_id) : [],
+        ]);
         const editing = options.editId ? items.find(item => item.rfq_item_id === options.editId) : null;
         if (options.editId && !editing) return missing(res);
         const itemsPath = `${req.rfqPath}/items`;
@@ -51,10 +57,13 @@ function createRfqRouter(store) {
             notice: options.notice,
             rfqPath: req.rfqPath,
             itemAction: editing ? `${itemsPath}/${editing.rfq_item_id}/edit` : itemsPath,
-            isDraft: rfq.status === 'DRAFT',
+            isDraft,
+            suppliers: suppliers.map(supplier => ({ ...supplier, selected: options.selected?.includes(supplier.company_id) })),
+            invitations,
+            sendError: options.sendError,
         };
         res.status(options.status || 200);
-        if (options.fragment && req.get('HX-Request') === 'true') {
+        if (fragment) {
             return res.render('partials/rfq-items', { ...context, layout: false });
         }
         return res.render('rfq-detail', context);
@@ -111,6 +120,18 @@ function createRfqRouter(store) {
         const outcome = await store.deleteRfq(req.user.user_id, req.rfq.rfq_id, positiveId(req.body?.lock_version));
         if (outcome !== 'saved') return conflict(req, res, outcome);
         res.redirect(303, listPath);
+    });
+
+    router.post('/:rfqId/send', async (req, res) => {
+        if (req.rfq.status !== 'DRAFT') return conflict(req, res, 'locked');
+        const selected = [...new Set([req.body?.supplier ?? []].flat())];
+        if (!selected.length || selected.some(id => typeof id !== 'string' || !/^[A-Z0-9]{8}$/.test(id))) {
+            return detail(req, res, { status: 422, sendError: 'Choose at least one supplier from the list.', selected });
+        }
+        const outcome = await store.sendRfq(req.user.user_id, req.rfq.rfq_id, positiveId(req.body?.lock_version), selected);
+        if (outcome.error) return detail(req, res, { status: 422, sendError: outcome.error, selected });
+        if (outcome !== 'saved') return conflict(req, res, outcome);
+        res.redirect(303, req.rfqPath);
     });
 
     router.get('/:rfqId/items', (req, res) => detail(req, res, { fragment: true }));
