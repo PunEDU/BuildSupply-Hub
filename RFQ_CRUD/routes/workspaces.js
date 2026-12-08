@@ -11,8 +11,10 @@ function createWorkspaces(rfqs, invitations) {
         const sections = contractorSections.map(([id, title, queue]) => ({ id, title,
             tasks: rows.filter(row => row.queue === queue).map(row => {
                 const path = `/contractor/rfqs/${row.rfq_id}`;
-                const destination = row.quote_version_id ? `${path}/quotes/${row.quote_version_id}` : queue === 'review' ? `${path}#quotes-heading` : path;
-                return { number: row.rfq_number, site: row.site_name, status: row.status, destination };
+                let destination = queue === 'review' ? `${path}#quotes-heading` : path;
+                if (row.quote_version_id) destination = `${path}/quotes/${row.quote_version_id}`;
+                if (row.po_id) destination = `/contractor/purchase-orders/${row.po_id}`;
+                return { number: row.rfq_number, site: row.site_name, status: row.po_number || row.status, destination };
             }),
         }));
         return res.render('workspace', { title: 'Contractor dashboard', sections });

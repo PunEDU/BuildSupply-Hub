@@ -84,8 +84,8 @@ function createQuoteStore(pool, invitations, rfqs) {
         return rows;
     }
 
-    async function getForBuyer(rfqId, versionId) {
-        const [[quote]] = await pool.execute(`SELECT q.*, s.supplier_name, freight.amount AS freight, tax.amount AS tax,
+    async function getForBuyer(rfqId, versionId, connection = pool) {
+        const [[quote]] = await connection.execute(`SELECT q.*, i.supplier_company_id, s.supplier_name, freight.amount AS freight, tax.amount AS tax,
                 q.version_no = (SELECT MAX(version_no) FROM quote_version WHERE invitation_id = q.invitation_id) AS is_latest,
                 (q.valid_through < UTC_DATE() OR i.revoked_at IS NOT NULL) AS unavailable
             FROM invitation AS i JOIN quote_version AS q ON q.invitation_id = i.invitation_id
@@ -94,8 +94,8 @@ function createQuoteStore(pool, invitations, rfqs) {
             LEFT JOIN quote_charge AS tax ON tax.quote_version_id = q.quote_version_id AND tax.charge_type = 'TAX'
             WHERE i.rfq_id = ? AND q.quote_version_id = ?`, [rfqId, versionId]);
         if (!quote) return null;
-        const [items] = await pool.execute(`SELECT item.line_no, item.material_name, item.specification_text, item.requested_quantity,
-                l.offered_specification, l.quoted_quantity, l.unit_price, l.quoted_quantity * l.unit_price AS line_total, u.unit_code
+        const [items] = await connection.execute(`SELECT item.rfq_item_id, item.line_no, item.material_name, item.specification_text, item.requested_quantity,
+                l.quote_line_id, l.unit_id, l.offered_specification, l.quoted_quantity, l.unit_price, l.quoted_quantity * l.unit_price AS line_total, u.unit_code
             FROM quote_line AS l JOIN rfq_item AS item ON item.rfq_item_id = l.rfq_item_id
             JOIN unit AS u ON u.unit_id = l.unit_id WHERE l.quote_version_id = ? ORDER BY item.line_no`, [versionId]);
         return { ...quote, items, selectable: quote.is_latest && !quote.unavailable && quote.freight !== null && quote.tax !== null };

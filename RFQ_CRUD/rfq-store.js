@@ -47,7 +47,7 @@ function createRfqStore(pool) {
                 WHERE ${buyerScope} ORDER BY r.rfq_id DESC`, [buyerId]);
         },
         listDashboardRfqs(buyerId) {
-            return rows(`SELECT r.rfq_id, r.rfq_number, j.site_name, r.status, selection.quote_version_id,
+            return rows(`SELECT r.rfq_id, r.rfq_number, j.site_name, r.status, selection.quote_version_id, po.po_id, po.po_number,
                     CASE
                         WHEN r.status = 'DRAFT' THEN 'draft'
                         WHEN selection.quote_version_id IS NOT NULL THEN 'selected'
@@ -58,6 +58,7 @@ function createRfqStore(pool) {
                 FROM rfq AS r
                 LEFT JOIN jobsite AS j ON j.jobsite_id = r.jobsite_id
                 LEFT JOIN rfq_selection AS selection ON selection.rfq_id = r.rfq_id
+                LEFT JOIN purchase_order AS po ON po.rfq_id = r.rfq_id
                 WHERE ${buyerScope} AND r.status IN ('DRAFT', 'SENT') ORDER BY r.rfq_id DESC`, [buyerId]);
         },
         listSites(buyerId) {
@@ -154,4 +155,4 @@ function createRfqStore(pool) {
     };
 }
 
-module.exports = { createRfqStore };
+module.exports = { createRfqStore, buyerScope };

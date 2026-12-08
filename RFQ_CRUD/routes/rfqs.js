@@ -10,7 +10,7 @@ function dateInput(value) {
     return value ? value.slice(0, 16).replace(' ', 'T') : '';
 }
 
-function createRfqRouter(store, quotes) {
+function createRfqRouter(store, quotes, purchaseOrders) {
     const router = express.Router();
     router.use((_req, res, next) => {
         res.set('Cache-Control', 'no-store').vary('HX-Request');
@@ -41,12 +41,13 @@ function createRfqRouter(store, quotes) {
         const rfq = req.rfq;
         const fragment = options.fragment && req.get('HX-Request') === 'true';
         const isDraft = rfq.status === 'DRAFT';
-        const [items, units, suppliers, invitations, receivedQuotes, quoteSelection] = await Promise.all([
+        const [items, units, suppliers, invitations, receivedQuotes, quoteSelection, purchaseOrder] = await Promise.all([
             store.listItems(rfq.rfq_id), store.listUnits(),
             !fragment && isDraft ? store.listSuppliers() : [],
             !fragment && !isDraft ? store.listInvitedSuppliers(rfq.rfq_id) : [],
             !fragment && !isDraft ? quotes.received(rfq.rfq_id) : [],
             !fragment && !isDraft ? quotes.selection(rfq.rfq_id) : null,
+            !fragment && !isDraft ? purchaseOrders.findForRfq(req.user.user_id, rfq.rfq_id) : null,
         ]);
         const editing = options.editId ? items.find(item => item.rfq_item_id === options.editId) : null;
         if (options.editId && !editing) return missing(res);
@@ -65,6 +66,8 @@ function createRfqRouter(store, quotes) {
             sendError: options.sendError,
             receivedQuotes,
             quoteSelection,
+            purchaseOrder,
+            purchaseError: options.purchaseError,
         };
         res.status(options.status || 200);
         if (fragment) {
@@ -154,6 +157,18 @@ function createRfqRouter(store, quotes) {
             return viewQuote(req, res, 409, 'Review the latest available quote and confirm its charges before selecting it.', reason);
         }
         return res.redirect(303, `${req.rfqPath}#quotes-heading`);
+    });
+
+    router.post('/:rfqId/purchase-order', async (req, res) => {
+        const outcome = await purchaseOrders.prepareDraft(req.user.user_id, req.rfq.rfq_id, positiveId(req.body?.quote_version_id));
+        if (outcome.status === 'ready') return res.redirect(303, `/contractor/purchase-orders/${outcome.id}`);
+        if (outcome.status === 'missing') return missing(res);
+        const messages = {
+            'selection-required': 'Select a supplier quotation before preparing a purchase order.',
+            'selection-changed': 'Review and select the latest quote version before preparing the purchase order.',
+            unavailable: 'The selected quotation is no longer available or has incomplete charges. Review the received quotes.',
+        };
+        return detail(req, res, { status: 409, purchaseError: messages[outcome.status] });
     });
 
     router.get('/:rfqId/items', (req, res) => detail(req, res, { fragment: true }));

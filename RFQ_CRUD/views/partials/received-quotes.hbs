@@ -1,12 +1,21 @@
 {{#unless isDraft}}
 <section class="mt-4" aria-labelledby="quotes-heading">
     <h2 class="h5 mb-3" id="quotes-heading">Received quotes</h2>
+    {{#if purchaseError}}<p class="alert alert-danger" role="alert">{{purchaseError}}</p>{{/if}}
     {{#if quoteSelection}}
     <div class="surface p-3 mb-3">
         <strong>Selected quotation</strong>
         <a href="{{rfqPath}}/quotes/{{quoteSelection.quote_version_id}}">{{quoteSelection.supplier_name}} · Version {{quoteSelection.version_no}}</a>
         <p class="mb-0">{{quoteSelection.selection_reason}}</p>
         {{#if quoteSelection.superseded}}<p class="text-danger small mb-0">The supplier has submitted a newer version. Review it before making a purchase.</p>{{/if}}
+        {{#if purchaseOrder}}
+        <a class="btn btn-outline-secondary mt-3" href="/contractor/purchase-orders/{{purchaseOrder.po_id}}">View purchase order {{purchaseOrder.po_number}}</a>
+        {{else unless quoteSelection.superseded}}
+        <form class="mt-3" action="{{rfqPath}}/purchase-order" method="post">
+            <input type="hidden" name="quote_version_id" value="{{quoteSelection.quote_version_id}}">
+            <button class="btn btn-primary" type="submit">Prepare Purchase Order</button>
+        </form>
+        {{/if}}
     </div>
     {{/if}}
     {{#if receivedQuotes}}

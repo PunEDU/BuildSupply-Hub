@@ -15,6 +15,7 @@ let server;
 let siteId;
 let unitId;
 let buyer;
+let otherBuyer;
 const suppliers = [];
 const users = [];
 
@@ -43,7 +44,8 @@ before(async () => {
     [[{ jobsite_id: siteId }]] = await pool.query('SELECT jobsite_id FROM jobsite ORDER BY jobsite_id LIMIT 1');
     [[{ unit_id: unitId }]] = await pool.query('SELECT unit_id FROM unit ORDER BY unit_id LIMIT 1');
     buyer = await addUser('test-contractor', 'CONTRACTOR');
-    await pool.execute('INSERT INTO buyer_jobsite (buyer_id, jobsite_id) VALUES (?, ?)', [buyer.id, siteId]);
+    otherBuyer = await addUser('other-contractor', 'CONTRACTOR');
+    await pool.execute('INSERT INTO buyer_jobsite (buyer_id, jobsite_id) VALUES (?, ?), (?, ?)', [buyer.id, siteId, otherBuyer.id, siteId]);
     for (const label of ['test-supplier-a', 'test-supplier-b']) {
         const companyId = randomBytes(4).toString('hex').toUpperCase();
         await pool.execute('INSERT INTO supplier (company_id, supplier_name) VALUES (?, ?)', [companyId, `${label}-${suffix}`]);
@@ -65,6 +67,13 @@ after(async () => {
     if (!pool) return;
     try {
         if (buyer) {
+            await pool.execute(`DELETE charge FROM po_revision_charge AS charge JOIN po_revision AS rev ON rev.po_revision_id = charge.po_revision_id
+                JOIN purchase_order AS o ON o.po_id = rev.po_id WHERE o.created_by_user_id = ?`, [buyer.id]);
+            await pool.execute(`DELETE l FROM po_revision_line AS l JOIN po_revision AS rev ON rev.po_revision_id = l.po_revision_id
+                JOIN purchase_order AS o ON o.po_id = rev.po_id WHERE o.created_by_user_id = ?`, [buyer.id]);
+            await pool.execute('DELETE l FROM po_line AS l JOIN purchase_order AS o ON o.po_id = l.po_id WHERE o.created_by_user_id = ?', [buyer.id]);
+            await pool.execute('DELETE rev FROM po_revision AS rev JOIN purchase_order AS o ON o.po_id = rev.po_id WHERE o.created_by_user_id = ?', [buyer.id]);
+            await pool.execute('DELETE FROM purchase_order WHERE created_by_user_id = ?', [buyer.id]);
             await pool.execute('DELETE FROM rfq_selection WHERE selected_by_user_id = ?', [buyer.id]);
             await pool.execute(`DELETE q FROM quote_version AS q JOIN invitation AS i ON i.invitation_id = q.invitation_id
                 WHERE i.sent_by_user_id = ?`, [buyer.id]);
@@ -72,6 +81,7 @@ after(async () => {
             await pool.execute('DELETE FROM rfq WHERE created_by_user_id = ?', [buyer.id]);
             await pool.execute('DELETE FROM buyer_jobsite WHERE buyer_id = ?', [buyer.id]);
         }
+        if (otherBuyer) await pool.execute('DELETE FROM buyer_jobsite WHERE buyer_id = ?', [otherBuyer.id]);
         for (const user of users) await pool.execute('DELETE FROM app_user WHERE user_id = ?', [user.id]);
         for (const supplier of suppliers) await pool.execute('DELETE FROM supplier WHERE company_id = ?', [supplier.companyId]);
     } finally {
@@ -221,6 +231,70 @@ test('two suppliers submit private versioned quotes and the contractor compares 
     assert(queue(await (await call('/supplier', { user: supplierB })).text(), 'submitted-quotes').includes(`href="${archivePath}"`));
     assert.match(await (await call(archivePath, { user: supplierB })).text(), /Version 1/);
     assert.equal((await call(archivePath, { user: supplierA })).status, 404);
+});
+
+test('the contractor creates one PO draft from the current selection and preserves its exact quote snapshot', async () => {
+    const supplier = suppliers[0];
+    const rfq = await createRfq({ ...delivery, jobsite_id: siteId, delivery_address_text: 'South gate' });
+    const rfqId = Number(rfq.split('/').at(-1));
+    const prepareUrl = `${rfq}/purchase-order`;
+    const prepare = version => call(prepareUrl, { user: buyer, data: { quote_version_id: version } });
+    assert.equal((await prepare(1)).status, 409);
+    assert.equal((await call(`${rfq}/items`, { user: buyer, data: {
+        material_name: 'Grout', specification_text: 'Non-shrink grout', requested_quantity: '2.5', unit_id: unitId,
+    } })).status, 303);
+    assert.equal((await call(`${rfq}/send`, { user: buyer, data: sendFields([supplier.companyId]) })).status, 303);
+    const [[item]] = await pool.execute('SELECT rfq_item_id FROM rfq_item WHERE rfq_id = ?', [rfqId]);
+    const [[invitation]] = await pool.execute('SELECT invitation_id FROM invitation WHERE rfq_id = ?', [rfqId]);
+    const quoteUrl = `${invitations}/${invitation.invitation_id}/quote`;
+    const priceField = `unit_price_${item.rfq_item_id}`;
+    const terms = {
+        valid_through: '2099-01-01', promised_delivery_start: delivery.requested_delivery_start,
+        promised_delivery_end: delivery.requested_delivery_end, freight: '5', tax: '0', tax_basis_text: 'Zero tax',
+        [`offered_specification_${item.rfq_item_id}`]: 'Non-shrink grout', [`quantity_${item.rfq_item_id}`]: '2.5',
+    };
+    async function submit(base, price) {
+        const response = await call(quoteUrl, { user: supplier, data: { ...terms, base_version: base, [priceField]: price } });
+        assert.equal(response.status, 303);
+        const [[latest]] = await pool.execute('SELECT quote_version_id FROM quote_version WHERE invitation_id = ? ORDER BY version_no DESC LIMIT 1', [invitation.invitation_id]);
+        return latest.quote_version_id;
+    }
+    const select = (version, reason) => call(`${rfq}/quotes/${version}/select`, { user: buyer, data: { reason } });
+    const first = await submit(0, '10');
+    assert.equal((await select(first, 'Original offer')).status, 303);
+    const selected = await submit(1, '12.34');
+    const stale = await prepare(first);
+    assert.equal(stale.status, 409);
+    assert.match(await stale.text(), /select the latest quote version/);
+    assert.equal((await select(selected, 'Verified price and delivery')).status, 303);
+
+    const attempts = await Promise.all([prepare(selected), prepare(selected)]);
+    assert.deepEqual(attempts.map(response => response.status), [303, 303]);
+    const orderUrl = attempts[0].headers.get('location');
+    assert.equal(attempts[1].headers.get('location'), orderUrl);
+    const [orders] = await pool.execute('SELECT o.status, v.quote_version_id, v.selection_reason FROM purchase_order AS o JOIN po_revision AS v ON v.po_id = o.po_id WHERE o.rfq_id = ?', [rfqId]);
+    assert.deepEqual(orders, [{ status: 'DRAFT', quote_version_id: selected, selection_reason: 'Verified price and delivery' }]);
+
+    const poHtml = await (await call(orderUrl, { user: buyer })).text();
+    assert.match(poHtml, /DRAFT/);
+    assert.match(poHtml, /Quote version 2/);
+    assert.match(poHtml, /South gate/);
+    assert.match(poHtml, /Non-shrink grout/);
+    assert.match(poHtml, /2\.5000/);
+    assert.match(poHtml, /TWD 35\.85/);
+    assert(poHtml.includes(`href="${rfq}/quotes/${selected}"`));
+    assert(queue(await (await call('/contractor', { user: buyer })).text(), 'selected-quotes').includes(`href="${orderUrl}"`));
+    assert((await (await call('/contractor/purchase-orders', { user: buyer })).text()).includes(`href="${orderUrl}"`));
+    assert.equal((await call(orderUrl, { user: supplier })).status, 403);
+    assert.equal((await call(orderUrl, { user: otherBuyer })).status, 404);
+    assert.equal((await call(prepareUrl, { user: otherBuyer, data: { quote_version_id: selected } })).status, 404);
+    assert(!(await (await call('/contractor/purchase-orders', { user: otherBuyer })).text()).includes(`href="${orderUrl}"`));
+
+    const latest = await submit(2, '25.00');
+    assert.equal((await select(latest, 'Newer offer')).status, 303);
+    const unchanged = await (await call(orderUrl, { user: buyer })).text();
+    assert.equal(unchanged, poHtml);
+    assert((await (await call(rfq, { user: buyer })).text()).includes(`href="${orderUrl}"`));
 });
 
 test('sign-out invalidates the existing session', async () => {

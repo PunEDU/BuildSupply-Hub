@@ -36,6 +36,10 @@ h1 { font-size: clamp(1.65rem, 5vw, 2.4rem); font-weight: 700; letter-spacing: -
 [aria-invalid="true"] { border-color: #9f2130; }
 
 @media (max-width: 575.98px) {
+    .po-materials-table { table-layout: fixed; }
+    .po-materials-table .material-text { min-width: 0; }
+    .po-materials-table th:nth-child(3) { width: 6.5rem; }
+    .po-materials-table td { overflow-wrap: anywhere; }
     .materials-table { table-layout: fixed; }
     .materials-table > :not(caption) > * > * { padding: .6rem .3rem; overflow-wrap: anywhere; }
     .materials-table .material-text { min-width: 0; }

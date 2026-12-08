@@ -9,6 +9,8 @@ const { createInvitationStore } = require('./invitation-store');
 const { createInvitationRouter } = require('./routes/invitations');
 const { createQuoteStore } = require('./quote-store');
 const { createWorkspaces } = require('./routes/workspaces');
+const { createPurchaseOrderStore } = require('./purchase-order-store');
+const { createPurchaseOrderRouter } = require('./routes/purchase-orders');
 
 function formatMoney(value) {
     const [whole, fraction = ''] = String(value).split('.');
@@ -49,10 +51,12 @@ function createApp(pool) {
     const invitations = createInvitationStore(pool);
     const rfqs = createRfqStore(pool);
     const quotes = createQuoteStore(pool, invitations, rfqs);
+    const purchaseOrders = createPurchaseOrderStore(pool, rfqs, quotes);
     const workspace = createWorkspaces(rfqs, invitations);
     app.get('/contractor', requireRole('CONTRACTOR'), workspace.contractor);
     app.get('/supplier', requireRole('SUPPLIER'), workspace.supplier);
-    app.use('/contractor/rfqs', requireRole('CONTRACTOR'), createRfqRouter(rfqs, quotes));
+    app.use('/contractor/rfqs', requireRole('CONTRACTOR'), createRfqRouter(rfqs, quotes, purchaseOrders));
+    app.use('/contractor/purchase-orders', requireRole('CONTRACTOR'), createPurchaseOrderRouter(purchaseOrders));
     app.use('/supplier/invitations', requireRole('SUPPLIER'), createInvitationRouter(invitations, quotes));
     app.use((_req, res) => res.status(404).render('message', { title: 'Page not found' }));
     app.use((error, _req, res, next) => {
@@ -67,7 +71,7 @@ function createApp(pool) {
 if (require.main === module) {
     const pool = createPool();
     const port = Number(process.env.PORT || 3104);
-    pool.query('SELECT rfq_id FROM rfq_selection LIMIT 1').then(() => {
+    pool.query('SELECT po_revision_id FROM po_revision LIMIT 1').then(() => {
         const server = createApp(pool).listen(port, '127.0.0.1', () => {
             console.log(`BuildSupply Hub: http://127.0.0.1:${port}/`);
         });
