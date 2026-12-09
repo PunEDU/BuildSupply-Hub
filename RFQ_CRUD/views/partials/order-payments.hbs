@@ -1,0 +1,39 @@
+<section id="payments" class="surface p-3 p-md-4 mt-4" aria-labelledby="payments-heading">
+    <h2 id="payments-heading" class="h4">Payments and returns</h2>
+    {{#if canStartCheckout}}
+    <p class="small text-secondary">Demo provider. Checkout covers accepted quantities and includes the allocated quoted charges.</p>
+    {{#each paymentPortions}}
+    <form method="post" action="{{../orderPath}}/{{../order.po_id}}/checkout" class="border rounded p-3 mb-3">
+        <input type="hidden" name="issue" value="{{../controls.effective.po_issue_id}}">
+        <input type="hidden" name="inspection" value="{{inspection_id}}">
+        <input type="hidden" name="key" value="{{requestKey}}">
+        <p class="mb-2"><strong>{{material_name}}</strong> · Receipt {{receipt_portion_id}} · {{available}} {{unit_code}} available to pay</p>
+        <div class="d-flex flex-wrap align-items-end gap-2">
+            <label>Quantity to pay<input class="form-control" name="quantity" type="number" min="0.0001" max="{{available}}" value="{{available}}" step="0.0001" required></label>
+            <button class="btn btn-primary" type="submit">Open demo checkout</button>
+        </div>
+    </form>
+    {{else}}<p class="small text-secondary">No accepted quantity is available for checkout.</p>{{/each}}
+    {{/if}}
+    {{#each payments}}
+    <article class="border rounded p-3 mb-3">
+        <h3 class="h6">Checkout {{checkout_id}} · {{material_name}} · {{quantity}} {{unit_code}}</h3>
+        {{> payment-amounts}}
+        {{#if (equal status 'PENDING')}}{{#if ../canStartCheckout}}<a class="btn btn-outline-primary btn-sm mb-2" href="/payments/demo/{{checkout_id}}">Resume demo checkout</a>{{/if}}{{/if}}
+        {{> payment-returns}}
+        {{#if ../canStartCheckout}}{{#if refundable}}
+        <details class="mt-2">
+            <summary>Record a paid return</summary>
+            <form method="post" action="{{../orderPath}}/{{../order.po_id}}/payments/{{checkout_id}}/return" class="mt-2">
+                <input type="hidden" name="key" value="{{requestKey}}">
+                <div class="row g-2 mb-2">
+                    <label class="col-md-3">Returned quantity<input class="form-control" name="quantity" type="number" min="0.0001" max="{{returnable}}" step="0.0001" required></label>
+                    <label class="col-md-9">Return reason<input class="form-control" name="reason" maxlength="500" required></label>
+                </div>
+                <button class="btn btn-outline-primary" type="submit">Request demo refund</button>
+            </form>
+        </details>
+        {{/if}}{{/if}}
+    </article>
+    {{else}}<p class="mb-0 text-secondary">No checkout attempts for this order.</p>{{/each}}
+</section>

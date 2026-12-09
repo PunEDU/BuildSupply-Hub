@@ -1,0 +1,10 @@
+{{#if versions}}
+<section class="surface p-3 p-md-4 mt-4" aria-labelledby="quoted-versions">
+    <h2 id="quoted-versions" class="h5">Submitted versions</h2>
+    <ul class="list-group list-group-flush">
+        {{#each versions}}
+        <li class="list-group-item px-0">Version {{version_no}} · Submitted {{submitted_at}} UTC · Valid through {{valid_through}}</li>
+        {{/each}}
+    </ul>
+</section>
+{{/if}}

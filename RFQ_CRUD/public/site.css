@@ -33,9 +33,15 @@ h1 { font-size: clamp(1.65rem, 5vw, 2.4rem); font-weight: 700; letter-spacing: -
     --bs-btn-disabled-border-color: #507d71;
 }
 .field-error { color: #9f2130; font-size: .875rem; margin: .25rem 0 0; }
+.listing-description { white-space: pre-line; overflow-wrap: anywhere; }
+.shelf-photo { display: block; width: 100%; height: auto; max-height: 17rem; aspect-ratio: 3 / 2; object-fit: contain; background: #f4f6f8; border-radius: .5rem; }
 [aria-invalid="true"] { border-color: #9f2130; }
 
 @media (max-width: 575.98px) {
+    .po-materials-table { table-layout: fixed; }
+    .po-materials-table .material-text { min-width: 0; }
+    .po-materials-table th:nth-child(3) { width: 6.5rem; }
+    .po-materials-table td { overflow-wrap: anywhere; }
     .materials-table { table-layout: fixed; }
     .materials-table > :not(caption) > * > * { padding: .6rem .3rem; overflow-wrap: anywhere; }
     .materials-table .material-text { min-width: 0; }

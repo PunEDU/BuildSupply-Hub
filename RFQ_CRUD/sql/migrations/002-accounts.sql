@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS app_user (
     supplier_company_id CHAR(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs NULL,
     FOREIGN KEY (supplier_company_id) REFERENCES supplier (company_id),
     CHECK ((role = 'SUPPLIER') = (supplier_company_id IS NOT NULL))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 AUTO_INCREMENT=4;
 
 CREATE TABLE IF NOT EXISTS app_session (
     token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,

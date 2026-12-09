@@ -1,0 +1,43 @@
+<a class="back-link" href="/contractor">← Contractor dashboard</a>
+<h1 class="mt-3 mb-4">Organization settings</h1>
+<section class="surface p-3 p-md-4 mb-4" aria-labelledby="assign-role-heading">
+    <h2 class="h5" id="assign-role-heading">Assign a jobsite role</h2>
+    {{#if error}}<p class="alert alert-danger" role="alert">{{error}}</p>{{/if}}
+    <form method="post" action="/contractor/organization/roles">
+        <div class="row g-3 mb-3">
+            <div class="col-md-5">
+                <label class="form-label" for="role-email">Contractor email</label>
+                <input class="form-control" id="role-email" name="email" type="email" maxlength="254" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="role-site">Jobsite</label>
+                <select class="form-select" id="role-site" name="site" required>
+                    {{#each sites}}<option value="{{jobsite_id}}">{{organization_name}} · {{site_name}}</option>{{/each}}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="role-capability">Role</label>
+                <select class="form-select" id="role-capability" name="capability" required>
+                    <option value="PURCHASER">Purchaser</option><option value="APPROVER">Purchase Approver</option><option value="RECEIVER">Site Receiver</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Assign role</button>
+    </form>
+</section>
+<section class="surface p-3 p-md-4" aria-labelledby="grants-heading">
+    <h2 class="h5" id="grants-heading">Jobsite assignments</h2>
+    {{#if grants}}
+    <ul class="list-group list-group-flush">
+        {{#each grants}}
+        <li class="list-group-item px-0 d-flex justify-content-between flex-wrap gap-2">
+            <div><strong>{{email}}</strong><div class="small text-secondary">{{site_name}} · {{capability}}</div></div>
+            <form method="post" action="/contractor/organization/roles/revoke">
+                <input type="hidden" name="site" value="{{jobsite_id}}"><input type="hidden" name="user" value="{{user_id}}"><input type="hidden" name="capability" value="{{capability}}">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Revoke role</button>
+            </form>
+        </li>
+        {{/each}}
+    </ul>
+    {{else}}<p class="text-secondary mb-0">No jobsite roles assigned.</p>{{/if}}
+</section>

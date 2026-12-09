@@ -12,16 +12,7 @@
         <dt class="col-sm-4">Invitation expires (UTC)</dt><dd class="col-sm-8 mb-0">{{invitation.expires_at}}</dd>
     </dl>
 </section>
-{{#if versions}}
-<section class="surface p-3 p-md-4 mt-4" aria-labelledby="quoted-versions">
-    <h2 id="quoted-versions" class="h5">Submitted versions</h2>
-    <ul class="list-group list-group-flush">
-        {{#each versions}}
-        <li class="list-group-item px-0">Version {{version_no}} · Submitted {{submitted_at}} UTC · Valid through {{valid_through}}</li>
-        {{/each}}
-    </ul>
-</section>
-{{/if}}
+{{> quotation-history}}
 <section class="surface p-3 p-md-4" aria-labelledby="invitation-materials">
     <h2 id="invitation-materials" class="h5">Requested materials</h2>
     <div class="table-responsive">

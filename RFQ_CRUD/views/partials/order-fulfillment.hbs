@@ -1,0 +1,130 @@
+<section id="fulfillment" class="surface mt-4 p-3 p-md-4" aria-labelledby="fulfillment-heading">
+    <h2 id="fulfillment-heading" class="h4">Delivery and receiving</h2>
+    <p class="text-secondary">Quantities refer to acknowledged revision {{controls.effective.revision_no}}. Shipment and arrival times use Asia/Taipei.</p>
+    {{#if fulfillment.outcome}}
+    <p class="alert alert-light border"><strong>{{fulfillment.outcome.closure_kind}}</strong> · {{fulfillment.outcome.closed_at}} UTC{{#unless supplier}}{{#if fulfillment.outcome.note}}<br>{{fulfillment.outcome.note}}{{/if}}{{/unless}}</p>
+    {{/if}}
+
+    <h3 class="h5">Supplier shipment updates</h3>
+    <p class="small text-secondary">Supplier declarations describe shipment progress. The site receiver records when goods arrive.</p>
+    {{#if canDeclare}}
+    <form class="border rounded p-3 mb-3" method="post" action="{{orderPath}}/{{order.po_id}}/shipment">
+        <input type="hidden" name="issue" value="{{controls.effective.po_issue_id}}">
+        <input type="hidden" name="key" value="{{requestKey}}">
+        <div class="row g-3 mb-3">
+            <label class="col-md-4">Shipment status<select class="form-select" name="kind" required>
+                <option value="PREPARING">Preparing</option><option value="DISPATCHED">Dispatched</option><option value="DELAYED">Delayed</option>
+            </select></label>
+            <label class="col-md-4">Status time (Asia/Taipei)<input class="form-control" type="datetime-local" name="occurred_at" value="{{localNow}}" required></label>
+            <label class="col-md-4">Update<input class="form-control" name="note" maxlength="500" required></label>
+        </div>
+        <button class="btn btn-primary" type="submit">Post shipment update</button>
+    </form>
+    {{/if}}
+    {{#each fulfillment.shipments}}
+    <article class="border-bottom py-2">
+        <div><strong>{{declaration_type}}</strong> · {{occurred_at}} · {{display_name}} · Revision {{revision_no}}</div>
+        <div>{{statement_text}}</div>
+        <div class="small text-secondary">Recorded {{recorded_at}} UTC</div>
+    </article>
+    {{else}}
+    <p class="text-secondary">No shipment updates.</p>
+    {{/each}}
+
+    {{#unless supplier}}
+    <h3 class="h5 mt-4">Received and inspected quantities</h3>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th scope="col">Material</th><th scope="col">Ordered</th><th scope="col">Arrived</th><th scope="col">Remaining to arrive</th><th scope="col">Accepted</th><th scope="col">Rejected</th><th scope="col">Pending inspection</th><th scope="col">Returned</th><th scope="col">Retained</th></tr></thead>
+            <tbody>{{#each fulfillment.lines}}
+                <tr><th scope="row">{{material_name}} ({{unit_code}})</th><td>{{quantity}}</td><td>{{arrived}}</td><td>{{outstanding}}</td><td>{{accepted}}</td><td>{{rejected}}</td><td>{{pending}}</td><td>{{returned}}</td><td>{{retained}}</td></tr>
+            {{/each}}</tbody>
+        </table>
+    </div>
+    {{#if canReceive}}
+    <form class="border rounded p-3 mb-3" method="post" action="{{orderPath}}/{{order.po_id}}/receipt">
+        <input type="hidden" name="issue" value="{{controls.effective.po_issue_id}}">
+        <input type="hidden" name="key" value="{{requestKey}}">
+        <div class="row g-3 mb-3">
+            <label class="col-md-4">Material<select class="form-select" name="line" required>
+                {{#each fulfillment.lines}}<option value="{{po_line_id}}">{{material_name}} ({{unit_code}})</option>{{/each}}
+            </select></label>
+            <label class="col-md-4">Quantity arrived<input class="form-control" type="number" min="0.0001" step="0.0001" name="quantity" required></label>
+            <label class="col-md-4">Arrival time (Asia/Taipei)<input class="form-control" type="datetime-local" name="occurred_at" value="{{localNow}}" required></label>
+            <label class="col-12">Arrival note<input class="form-control" name="note" maxlength="500"></label>
+        </div>
+        <button class="btn btn-primary" type="submit">Record arrival</button>
+    </form>
+    {{/if}}
+
+    <h3 class="h5 mt-4">Receipt history</h3>
+    {{#each fulfillment.receipts}}
+    <article class="border rounded p-3 mb-3">
+        <h4 class="h6">Receipt {{receipt_portion_id}} · {{material_name}} · {{quantity}} {{unit_code}}</h4>
+        <p class="small mb-1">Arrived {{arrived_at}} · Entered by {{display_name}} at {{recorded_at}} UTC</p>
+        {{#if corrects_receipt_id}}<p class="small mb-1">Corrects receipt {{corrects_receipt_id}}</p>{{/if}}
+        {{#if note}}<p class="mb-1">{{note}}</p>{{/if}}
+        {{#if is_current}}<p class="small mb-0">Accepted {{accepted}} · Rejected {{rejected}} · Pending {{pending}} · Returned {{returned}}</p>
+        {{else}}<p class="small mb-0">Superseded by a correction</p>{{/if}}
+        {{#if ../canReceive}}
+        {{#if canInspect}}
+        <details class="mt-3">
+            <summary>Inspect this receipt</summary>
+            <form method="post" action="{{../orderPath}}/{{../order.po_id}}/inspection" class="mt-2">
+                <input type="hidden" name="issue" value="{{../controls.effective.po_issue_id}}">
+                <input type="hidden" name="key" value="{{requestKey}}">
+                <input type="hidden" name="receipt" value="{{receipt_portion_id}}">
+                <div class="row g-3 mb-3">
+                    <label class="col-md-3">Accept quantity<input class="form-control" type="number" min="0" max="{{pending}}" step="0.0001" name="accepted" value="0" required></label>
+                    <label class="col-md-3">Reject quantity<input class="form-control" type="number" min="0" max="{{pending}}" step="0.0001" name="rejected" value="0" required></label>
+                    <label class="col-md-6">Inspection note (required for rejection)<input class="form-control" name="note" maxlength="500"></label>
+                </div>
+                <button class="btn btn-primary" type="submit">Save inspection</button>
+            </form>
+        </details>
+        {{/if}}
+        {{#if canCorrect}}
+        <details class="mt-2">
+            <summary>Correct this receipt</summary>
+            <form method="post" action="{{../orderPath}}/{{../order.po_id}}/receipt" class="mt-2">
+                <input type="hidden" name="issue" value="{{../controls.effective.po_issue_id}}">
+                <input type="hidden" name="key" value="{{requestKey}}">
+                <input type="hidden" name="line" value="{{po_line_id}}">
+                <input type="hidden" name="corrects" value="{{receipt_portion_id}}">
+                <div class="row g-3 mb-3">
+                    <label class="col-md-3">Corrected quantity<input class="form-control" type="number" min="0.0001" step="0.0001" name="quantity" value="{{quantity}}" required></label>
+                    <label class="col-md-4">Corrected arrival time (Asia/Taipei)<input class="form-control" type="datetime-local" name="occurred_at" value="{{arrivalInput}}" required></label>
+                    <label class="col-md-5">Reason for correction<input class="form-control" name="note" maxlength="500" required></label>
+                </div>
+                <button class="btn btn-outline-primary" type="submit">Save correction</button>
+            </form>
+        </details>
+        {{/if}}
+        {{/if}}
+    </article>
+    {{else}}
+    <p class="text-secondary">No arrivals recorded.</p>
+    {{/each}}
+
+    <h3 class="h5 mt-4">Inspection decisions</h3>
+    {{#each fulfillment.inspections}}
+    <article class="border-bottom py-2">
+        <div><strong>Receipt {{receipt_portion_id}}</strong> · Accepted {{accepted}} · Rejected {{rejected}}</div>
+        <div class="small text-secondary">{{display_name}} · {{decided_at}} UTC</div>
+        {{#if note}}<div>{{note}}</div>{{/if}}
+    </article>
+    {{else}}
+    <p class="text-secondary">No inspections recorded.</p>
+    {{/each}}
+
+    {{#if canReceive}}
+    <form class="border rounded p-3 mt-4" method="post" action="{{orderPath}}/{{order.po_id}}/close">
+        <h3 class="h5">Close receiving</h3>
+        <input type="hidden" name="issue" value="{{controls.effective.po_issue_id}}">
+        <label class="form-check mb-2"><input class="form-check-input" type="checkbox" name="short" value="yes"> Close with an unfulfilled quantity</label>
+        <label class="d-block mb-3">Closing note (required for a short closure)<input class="form-control" name="note" maxlength="500"></label>
+        <button class="btn btn-outline-primary" type="submit">Close receiving</button>
+    </form>
+    {{/if}}
+    {{/unless}}
+</section>

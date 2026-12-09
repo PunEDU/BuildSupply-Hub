@@ -1,0 +1,57 @@
+{{#if error}}<p class="alert alert-danger mt-4" role="alert">{{error}}</p>{{/if}}
+{{#if controls.effective}}
+<p class="alert alert-light border mt-4 mb-0">Effective order · Revision {{controls.effective.revision_no}} · Acknowledged {{controls.effective.responded_at}} UTC</p>
+{{/if}}
+{{#if differs}}
+<p class="small mt-2">{{#if showEffective}}<a href="{{orderPath}}/{{order.po_id}}">View latest order revision</a>{{else}}<a href="{{orderPath}}/{{order.po_id}}?view=effective">View acknowledged terms</a>{{/if}}</p>
+{{/if}}
+{{#if controls.approval}}
+<section class="surface p-3 mt-4">
+    <h2 class="h5">Approval</h2>
+    <p class="mb-0">{{controls.approval.display_name}} · {{controls.approval.decision}}</p>
+    {{#if controls.approval.reason_text}}<p class="mb-0">{{controls.approval.reason_text}}</p>{{/if}}
+</section>
+{{/if}}
+{{#if controls.canSubmit}}
+<form class="surface p-3 mt-4" method="post" action="{{orderPath}}/{{order.po_id}}/submit">
+    <h2 class="h5">Request approval</h2>
+    {{#if controls.approvers}}
+    <input type="hidden" name="revision" value="{{order.po_revision_id}}">
+    <label class="form-label" for="assigned-approver">Purchase Approver</label>
+    <select id="assigned-approver" class="form-select mb-3" name="approver" required>
+        {{#each controls.approvers}}<option value="{{user_id}}">{{display_name}} · {{email}}</option>{{/each}}
+    </select>
+    <button class="btn btn-primary" type="submit">Submit for approval</button>
+    {{else}}<p class="mb-0">Assign a Purchase Approver to this jobsite before submitting.</p>{{/if}}
+</form>
+{{/if}}
+{{#if controls.canDecide}}
+<form class="surface p-3 mt-4" method="post" action="{{orderPath}}/{{order.po_id}}/decision">
+    <h2 class="h5">Decision on revision {{order.revision_no}}</h2>
+    <input type="hidden" name="revision" value="{{order.po_revision_id}}">
+    <label class="form-label" for="approval-reason">Decision reason</label>
+    <textarea class="form-control mb-3" id="approval-reason" name="reason" maxlength="500" required></textarea>
+    <button class="btn btn-primary" type="submit" name="decision" value="APPROVED">Approve revision</button>
+    <button class="btn btn-outline-danger" type="submit" name="decision" value="REJECTED">Reject revision</button>
+</form>
+{{/if}}
+{{#if controls.canIssue}}
+{{#if controls.demoProvider}}
+<form class="surface p-3 mt-4" method="post" action="{{orderPath}}/{{order.po_id}}/issue">
+    <input type="hidden" name="revision" value="{{order.po_revision_id}}">
+    <p>Demo provider · No real payment or contract is created.</p>
+    <button class="btn btn-primary" type="submit">Issue approved order</button>
+</form>
+{{else}}<p class="alert alert-light border mt-4">Issuance requires an active payment provider.</p>{{/if}}
+{{/if}}
+{{#if controls.canRespond}}
+<form class="surface p-3 mt-4" method="post" action="{{orderPath}}/{{order.po_id}}/respond">
+    <h2 class="h5">Respond to revision {{order.revision_no}}</h2>
+    {{#if order.is_demo}}<p>Demo order · For review only.</p>{{/if}}
+    <input type="hidden" name="revision" value="{{order.po_revision_id}}">
+    <label class="form-label" for="supplier-reason">Response note</label>
+    <textarea class="form-control mb-3" id="supplier-reason" name="reason" maxlength="500"></textarea>
+    <button class="btn btn-primary" type="submit" name="decision" value="ACCEPTED">Acknowledge order</button>
+    <button class="btn btn-outline-danger" type="submit" name="decision" value="DECLINED">Decline order</button>
+</form>
+{{/if}}

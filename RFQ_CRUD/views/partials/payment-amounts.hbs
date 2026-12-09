@@ -1,0 +1,23 @@
+<p class="small text-secondary mb-2">{{status}}{{#if is_demo}} · Demo provider{{/if}} · {{provider_reference}}</p>
+<dl class="row small mb-2">
+    <dt class="col-sm-6">Checkout amount</dt><dd class="col-sm-6">{{currency_code}} {{cents gross_cents}}</dd>
+    <dt class="col-sm-6">Confirmed buyer payment after refunds</dt><dd class="col-sm-6">{{currency_code}} {{cents buyer_paid_cents}}</dd>
+    <dt class="col-sm-6">Paid net goods after refunds</dt><dd class="col-sm-6">{{currency_code}} {{cents retained_goods_cents}}</dd>
+    <dt class="col-sm-6">Provider processing charge</dt><dd class="col-sm-6">{{currency_code}} {{cents processor_fee_cents}}</dd>
+    <dt class="col-sm-6">Hub fee after reversals</dt><dd class="col-sm-6">{{currency_code}} {{cents hub_fee_cents}}</dd>
+    <dt class="col-sm-6">Supplier proceeds after adjustments</dt><dd class="col-sm-6">{{currency_code}} {{cents supplier_payable_cents}}</dd>
+    <dt class="col-sm-6">Provider-confirmed payout</dt><dd class="col-sm-6">{{currency_code}} {{cents paid_out_cents}}{{#if paid_out_at}} · {{paid_out_at}} UTC{{/if}}</dd>
+    {{#if pendingPayout}}<dt class="col-sm-6">Payout pending</dt><dd class="col-sm-6">{{currency_code}} {{cents payout_balance_cents}}</dd>{{/if}}
+    {{#if payoutHeld}}<dt class="col-sm-6">Payout on hold</dt><dd class="col-sm-6">{{currency_code}} {{cents payout_balance_cents}}</dd>{{/if}}
+    {{#if negativeBalance}}<dt class="col-sm-6">Supplier settlement adjustment due</dt><dd class="col-sm-6">{{currency_code}} {{cents payout_balance_cents}}</dd>{{/if}}
+</dl>
+{{#if disputeHistory}}
+<h4 class="h6">Payment disputes</h4>
+<ul class="list-group list-group-flush small mb-2">
+    {{#each disputeHistory}}<li class="list-group-item bg-transparent px-0">
+        <strong>{{#if resolved_at}}Resolved{{else}}Unresolved payment dispute{{/if}}</strong> · Opened {{opened_at}} UTC
+        {{#if resolved_at}} · Resolved {{resolved_at}} UTC{{/if}}
+        {{#if ../showDisputeEvidence}}<span class="d-block">{{opened_reference}}{{#if resolved_reference}} · {{resolved_reference}}{{/if}}</span>{{/if}}
+    </li>{{/each}}
+</ul>
+{{/if}}

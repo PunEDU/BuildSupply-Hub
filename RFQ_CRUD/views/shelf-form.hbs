@@ -1,0 +1,55 @@
+<a class="back-link" href="/supplier/shelf">← My Shelf</a>
+<h1 class="mt-3 mb-4">{{title}}</h1>
+<form class="surface form-surface p-3 p-md-4" method="post" action="{{action}}" enctype="multipart/form-data">
+    {{#if listing}}<input type="hidden" name="lock_version" value="{{listing.lock_version}}">{{/if}}
+    <div class="row g-3">
+        <div class="col-sm-4">
+            <label class="form-label" for="listing-kind">Listing type</label>
+            <select class="form-select" id="listing-kind" name="kind" required>
+                <option value="">Choose a type</option>
+                <option value="GOODS" {{#if (equal values.kind 'GOODS')}}selected{{/if}}>Goods</option>
+                <option value="SERVICE" {{#if (equal values.kind 'SERVICE')}}selected{{/if}}>Service</option>
+            </select>
+            {{#if errors.kind}}<p class="field-error" role="alert">{{errors.kind}}</p>{{/if}}
+        </div>
+        <div class="col-sm-8">
+            <label class="form-label" for="listing-title">Listing name</label>
+            <input class="form-control" id="listing-title" name="title" value="{{values.title}}" maxlength="120" required>
+            {{#if errors.title}}<p class="field-error" role="alert">{{errors.title}}</p>{{/if}}
+        </div>
+        <div class="col-12">
+            <label class="form-label" for="listing-description">Description</label>
+            <textarea class="form-control" id="listing-description" name="description" rows="4" maxlength="1000" required>{{values.description}}</textarea>
+            {{#if errors.description}}<p class="field-error" role="alert">{{errors.description}}</p>{{/if}}
+        </div>
+        <div class="col-sm-6">
+            <label class="form-label" for="listing-price">Indicative price (TWD)</label>
+            <input class="form-control" id="listing-price" name="indicative_price" type="number" min="0" max="9999999999.9999" step="0.0001" value="{{values.indicative_price}}" placeholder="On request">
+            {{#if errors.indicative_price}}<p class="field-error" role="alert">{{errors.indicative_price}}</p>{{/if}}
+        </div>
+        <div class="col-sm-6">
+            <label class="form-label" for="listing-unit">Pricing unit</label>
+            <input class="form-control" id="listing-unit" name="unit_label" maxlength="40" value="{{values.unit_label}}" placeholder="Bag or hour">
+            {{#if errors.unit_label}}<p class="field-error" role="alert">{{errors.unit_label}}</p>{{/if}}
+        </div>
+        <div class="col-12">
+            <label class="form-label" for="listing-availability">Availability</label>
+            <input class="form-control" id="listing-availability" name="availability" maxlength="160" value="{{values.availability}}" placeholder="In stock or lead time">
+            {{#if errors.availability}}<p class="field-error" role="alert">{{errors.availability}}</p>{{/if}}
+        </div>
+        <div class="col-12">
+            <label class="form-label" for="listing-image">{{#if listing.photo}}Replace listing image{{else}}Listing image{{/if}}</label>
+            <input class="form-control" id="listing-image" name="image" type="file" accept="image/jpeg,image/png,image/webp"
+                aria-describedby="listing-image-help{{#if errors.image}} listing-image-error{{/if}}" {{#if errors.image}}aria-invalid="true"{{/if}}>
+            <div class="form-text" id="listing-image-help">Optional. Choose one JPEG, PNG, or WebP image up to 5 MB.</div>
+            {{#if errors.image}}<p class="field-error" id="listing-image-error" role="alert">{{errors.image}}</p>{{/if}}
+            {{#if reselectImage}}<p class="form-text">Choose the image again after correcting the other fields.</p>{{/if}}
+            <figure id="listing-image-preview" class="mt-3 mb-0" {{#unless listing.photo}}hidden{{/unless}}>
+                <img class="shelf-photo" {{#if listing.photo}}src="{{listing.photo.path}}"{{/if}} alt="Listing image preview" width="600" height="400">
+                <figcaption class="form-text" aria-live="polite">{{#if listing.photo}}Current listing image{{/if}}</figcaption>
+            </figure>
+        </div>
+    </div>
+    <button class="btn btn-primary mt-4" type="submit">{{#if listing}}Save changes{{else}}Save draft{{/if}}</button>
+</form>
+<script src="/assets/shelf-image-preview.js" defer></script>

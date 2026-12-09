@@ -2,11 +2,15 @@
   "name": "buildsupply-hub-assignment4",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=22.21" },
+  "engines": {
+    "node": ">=22.21"
+  },
   "scripts": {
     "start": "node --env-file-if-exists=.env app.js",
     "setup": "node --env-file-if-exists=.env scripts/setup.js",
     "setup:demo": "node --env-file-if-exists=.env scripts/setup.js --demo",
+    "seed:workflow": "node --env-file-if-exists=.env scripts/seed-workflow.js",
+    "seed:shelf": "node --env-file-if-exists=.env scripts/seed-shelf.js",
     "test": "node --env-file-if-exists=.env --test"
   },
   "dependencies": {
@@ -14,6 +18,8 @@
     "express": "^5.3.0",
     "express-handlebars": "^9.0.4",
     "htmx.org": "^2.0.4",
-    "mysql2": "^3.24.6"
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.6",
+    "sharp": "^0.35.6"
   }
 }
