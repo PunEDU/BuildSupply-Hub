@@ -10,7 +10,7 @@ function dateInput(value) {
     return value ? value.slice(0, 16).replace(' ', 'T') : '';
 }
 
-function createRfqRouter(store, quotes, purchaseOrders) {
+function createRfqRouter(store, quotes, purchaseOrders, ratings, history) {
     const router = express.Router();
     router.use((_req, res, next) => {
         res.set('Cache-Control', 'no-store').vary('HX-Request');
@@ -41,16 +41,19 @@ function createRfqRouter(store, quotes, purchaseOrders) {
         const rfq = req.rfq;
         const fragment = options.fragment && req.get('HX-Request') === 'true';
         const isDraft = rfq.status === 'DRAFT';
-        const [items, units, suppliers, invitations, receivedQuotes, quoteSelection, purchaseOrder] = await Promise.all([
+        const [items, units, suppliers, invitations, receivedQuotes, quoteSelection, purchaseOrder, notes] = await Promise.all([
             store.listItems(rfq.rfq_id), store.listUnits(),
             !fragment && isDraft ? store.listSuppliers() : [],
             !fragment && !isDraft ? store.listInvitedSuppliers(rfq.rfq_id) : [],
             !fragment && !isDraft ? quotes.received(rfq.rfq_id) : [],
             !fragment && !isDraft ? quotes.selection(rfq.rfq_id) : null,
             !fragment && !isDraft ? purchaseOrders.findForRfq(req.user.user_id, rfq.rfq_id) : null,
+            !fragment && isDraft ? ratings.latest(req.user.user_id) : null,
         ]);
         const editing = options.editId ? items.find(item => item.rfq_item_id === options.editId) : null;
         if (options.editId && !editing) return missing(res);
+        const organization = receivedQuotes.length && await history.organizationForSite(req.user.user_id, rfq.jobsite_id);
+        const outcomes = organization && await history.summaries(req.user.user_id, organization);
         const itemsPath = `${req.rfqPath}/items`;
         const context = {
             title: rfq.rfq_number,
@@ -61,10 +64,14 @@ function createRfqRouter(store, quotes, purchaseOrders) {
             rfqPath: req.rfqPath,
             itemAction: editing ? `${itemsPath}/${editing.rfq_item_id}/edit` : itemsPath,
             isDraft,
-            suppliers: suppliers.map(supplier => ({ ...supplier, selected: options.selected?.includes(supplier.company_id) })),
+            suppliers: suppliers.map(supplier => ({ ...supplier, selected: options.selected?.includes(supplier.company_id),
+                past_rating: notes?.get(supplier.company_id) })),
             invitations,
             sendError: options.sendError,
-            receivedQuotes,
+            receivedQuotes: receivedQuotes.map(quote => ({ ...quote,
+                outcomes: outcomes && (outcomes.get(quote.supplier_company_id) || { eligible: 0, onTime: 0, metric: 'N/A' }),
+                historyUrl: organization && `/contractor/supplier-history?org=${organization}&supplier=${encodeURIComponent(quote.supplier_company_id)}`,
+            })),
             quoteSelection,
             purchaseOrder,
             purchaseError: options.purchaseError,
@@ -94,6 +101,7 @@ function createRfqRouter(store, quotes, purchaseOrders) {
         const { values, errors, fields } = rfqInput(req.body, sites);
         if (Object.keys(errors).length) return draftForm(res, { sites, values, errors, status: 422 });
         const id = await store.addRfq(req.user.user_id, fields);
+        if (!id) return draftForm(res, { sites: await store.listSites(req.user.user_id), values, errors: { jobsite_id: 'Choose an available jobsite.' }, status: 409 });
         res.redirect(303, `${listPath}/${id}`);
     });
 
@@ -119,6 +127,7 @@ function createRfqRouter(store, quotes, purchaseOrders) {
         const { values, errors, fields } = rfqInput(req.body, sites);
         if (Object.keys(errors).length) return draftForm(res, { sites, rfq, values, errors, status: 422 });
         const outcome = await store.updateRfq(req.user.user_id, rfq.rfq_id, version, fields);
+        if (outcome === 'organization') return draftForm(res, { sites, rfq, values, errors: { jobsite_id: 'Choose an assigned jobsite within this request’s organization.' }, status: 409 });
         if (outcome !== 'saved') return conflict(req, res, outcome);
         res.redirect(303, req.rfqPath);
     });
@@ -141,6 +150,14 @@ function createRfqRouter(store, quotes, purchaseOrders) {
         res.redirect(303, req.rfqPath);
     });
 
+    router.post('/:rfqId/invitations/:invitationId/revoke', async (req, res) => {
+        const id = positiveId(req.params.invitationId);
+        if (!id || !await store.revokeInvitation(req.user.user_id, req.rfq.rfq_id, id)) {
+            return detail(req, res, { status: 409, sendError: 'The invitation is no longer active for this RFQ.' });
+        }
+        return res.redirect(303, `${req.rfqPath}#sent-heading`);
+    });
+
     async function viewQuote(req, res, status = 200, error, reason) {
         const quote = await quotes.getForBuyer(req.rfq.rfq_id, positiveId(req.params.versionId));
         if (!quote) return res.status(404).render('message', { title: 'Quotation not found' });
@@ -160,13 +177,20 @@ function createRfqRouter(store, quotes, purchaseOrders) {
     });
 
     router.post('/:rfqId/purchase-order', async (req, res) => {
-        const outcome = await purchaseOrders.prepareDraft(req.user.user_id, req.rfq.rfq_id, positiveId(req.body?.quote_version_id));
+        const revisionReason = typeof req.body?.revision_reason === 'string' ? req.body.revision_reason.trim() : '';
+        if ([...revisionReason].length > 500) return detail(req, res, { status: 422, purchaseError: 'Use at most 500 characters for the revision reason.' });
+        const outcome = await purchaseOrders.prepareDraft(req.user.user_id, req.rfq.rfq_id, positiveId(req.body?.quote_version_id), revisionReason);
         if (outcome.status === 'ready') return res.redirect(303, `/contractor/purchase-orders/${outcome.id}`);
         if (outcome.status === 'missing') return missing(res);
         const messages = {
             'selection-required': 'Select a supplier quotation before preparing a purchase order.',
             'selection-changed': 'Review and select the latest quote version before preparing the purchase order.',
             unavailable: 'The selected quotation is no longer available or has incomplete charges. Review the received quotes.',
+            'response-pending': 'Wait for the supplier to respond to the issued revision before preparing another revision.',
+            closed: 'A closed order cannot be revised.',
+            'different-supplier': 'This purchase order has a fixed supplier. Select a new quotation from that supplier to revise it.',
+            'same-version': 'Select a newer quotation before preparing a new revision.',
+            forbidden: 'A Purchaser assigned to this jobsite must prepare the revision.',
         };
         return detail(req, res, { status: 409, purchaseError: messages[outcome.status] });
     });

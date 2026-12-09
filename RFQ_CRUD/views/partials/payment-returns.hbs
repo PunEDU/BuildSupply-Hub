@@ -1,0 +1,6 @@
+{{#if returns}}
+<h4 class="h6">Linked returns</h4>
+<ul class="list-group list-group-flush small mb-2">
+    {{#each returns}}<li class="list-group-item bg-transparent px-0">Return {{return_id}} · {{quantity}} {{../unit_code}} · {{status}} · {{../currency_code}} {{cents gross_cents}}<span class="d-block">{{reason_text}}</span></li>{{/each}}
+</ul>
+{{/if}}

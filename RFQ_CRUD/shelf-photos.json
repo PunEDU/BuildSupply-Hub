@@ -1,0 +1,902 @@
+{
+  "portland-cement": {
+    "path": "/assets/shelf-photos/portland-cement.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Portland_Type_1_paper_bags_of_Taiwan_Cement_on_Fu_2nd_Street_20180501.jpg",
+    "alt": "Bags of Type I Portland cement",
+    "creditTitle": "Portland Type 1 paper bags of Taiwan Cement on Fu 2nd Street 20180501.jpg",
+    "author": "Solomon203",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "masonry-cement": {
+    "path": "/assets/shelf-photos/masonry-cement.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Mortar_mixed_inside_bucket.jpg",
+    "alt": "Freshly mixed masonry mortar in a bucket",
+    "creditTitle": "Mortar mixed inside bucket.jpg",
+    "author": "Tomwsulcer",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "rapid-repair-mortar": {
+    "path": "/assets/shelf-photos/rapid-repair-mortar.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Concrete_renovation.jpg",
+    "alt": "Concrete repair in progress",
+    "creditTitle": "Concrete renovation.jpg",
+    "author": "Hammelmann Oelde",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "non-shrink-grout": {
+    "path": "/assets/shelf-photos/non-shrink-grout.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Covering_the_wall_with_mortar.jpg",
+    "alt": "Cement mortar being applied to a masonry substrate",
+    "creditTitle": "Covering the wall with mortar.jpg",
+    "author": "AlixSaz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "washed-sand": {
+    "path": "/assets/shelf-photos/washed-sand.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Heap_of_Fine_Construction_Sand.jpg",
+    "alt": "A heap of fine construction sand",
+    "creditTitle": "Heap of Fine Construction Sand.jpg",
+    "author": "Paul The Writer",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "crushed-stone": {
+    "path": "/assets/shelf-photos/crushed-stone.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:20mm-aggregate.jpg",
+    "alt": "Crushed stone aggregate around 20 mm",
+    "creditTitle": "20mm-aggregate.jpg",
+    "author": "Billbeee at English Wikipedia",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "road-base": {
+    "path": "/assets/shelf-photos/road-base.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Class_3_Road_Base.jpg",
+    "alt": "Graded aggregate used as road base",
+    "creditTitle": "Class 3 Road Base.jpg",
+    "author": "RAMCO",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ready-mix": {
+    "path": "/assets/shelf-photos/ready-mix.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Livraison_de_b%C3%A9ton_par_camion_toupie_sur_un_chantier_de_maison_(MAISON_CMI).jpg",
+    "alt": "Ready-mix concrete being delivered at a jobsite",
+    "creditTitle": "Livraison de béton par camion toupie sur un chantier de maison (MAISON CMI).jpg",
+    "author": "MAISON CMI",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "hollow-block": {
+    "path": "/assets/shelf-photos/hollow-block.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Concreteblocks.jpg",
+    "alt": "Stacked hollow concrete masonry blocks",
+    "creditTitle": "Concreteblocks.jpg",
+    "author": "http://en.wikipedia.org/wiki/User:Justanother",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "clay-brick": {
+    "path": "/assets/shelf-photos/clay-brick.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Brick_Wall_and_Stacked_Bricks.jpg",
+    "alt": "Stacked red fired-clay bricks",
+    "creditTitle": "Red Brick Wall and Stacked Bricks.jpg",
+    "author": "Prince Mathew",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "concrete-paver": {
+    "path": "/assets/shelf-photos/concrete-paver.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:PaverPatio.jpg",
+    "alt": "A surface laid with interlocking pavers",
+    "creditTitle": "PaverPatio.jpg",
+    "author": "Zachary",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "precast-kerb": {
+    "path": "/assets/shelf-photos/precast-kerb.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Constructing_Concrete_Kerb_And_Channel.jpg",
+    "alt": "Concrete kerb and channel construction",
+    "creditTitle": "Constructing Concrete Kerb And Channel.jpg",
+    "author": "Ingolfson",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "d13-rebar": {
+    "path": "/assets/shelf-photos/d13-rebar.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar.jpg",
+    "alt": "A bundle of deformed reinforcing bars",
+    "creditTitle": "A bunch of rebar.jpg",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "d16-rebar": {
+    "path": "/assets/shelf-photos/d16-rebar.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Rebars_with_plastic_endcaps.jpg",
+    "alt": "Deformed steel reinforcing bars with safety caps",
+    "creditTitle": "Rebars with plastic endcaps.jpg",
+    "author": "Paul Goyette",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "wire-mesh": {
+    "path": "/assets/shelf-photos/wire-mesh.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Bauarbeiten_%C3%B6stliches_Domumfeld-K%C3%B6lner_Dom-Spritzbeton-8306.jpg",
+    "alt": "Welded reinforcement mesh at a construction site",
+    "creditTitle": "Bauarbeiten östliches Domumfeld-Kölner Dom-Spritzbeton-8306.jpg",
+    "author": "Raimond Spekking",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "tie-wire": {
+    "path": "/assets/shelf-photos/tie-wire.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Tie_wire.jpg",
+    "alt": "Wire ties used to fasten reinforcing steel",
+    "creditTitle": "Tie wire.jpg",
+    "author": "sarang",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "concrete-spacer": {
+    "path": "/assets/shelf-photos/concrete-spacer.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Concrete_spacer.jpg",
+    "alt": "Concrete spacer placed underneath steel reinforcement",
+    "creditTitle": "Concrete spacer.jpg",
+    "author": "CMMNA",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "formwork-plywood": {
+    "path": "/assets/shelf-photos/formwork-plywood.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Concrete_Formwork.JPG",
+    "alt": "Panel formwork at a concrete construction site",
+    "creditTitle": "Concrete Formwork.JPG",
+    "author": "WTF Formwork - http://www.wallties.com",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "timber-stud": {
+    "path": "/assets/shelf-photos/timber-stud.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Stack_of_wooden_planks_-_close-up_01.jpg",
+    "alt": "Stack of sawn timber boards",
+    "creditTitle": "Stack of wooden planks - close-up 01.jpg",
+    "author": "David r jenkins",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "adjustable-prop": {
+    "path": "/assets/shelf-photos/adjustable-prop.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Acrow_prop.jpg",
+    "alt": "An adjustable steel Acrow prop",
+    "creditTitle": "Acrow prop.jpg",
+    "author": "Andy Dingley",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "anchor-bolt": {
+    "path": "/assets/shelf-photos/anchor-bolt.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ancor_bolt_for_concrete.JPG",
+    "alt": "Anchor bolt and hardware for concrete",
+    "creditTitle": "Ancor bolt for concrete.JPG",
+    "author": "Dmitry G",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "steel-angle": {
+    "path": "/assets/shelf-photos/steel-angle.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Torsion_of_an_angle_steel1.JPG",
+    "alt": "An L-shaped structural steel section",
+    "creditTitle": "Torsion of an angle steel1.JPG",
+    "author": "Sunspeanzler",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "woven-geotextile": {
+    "path": "/assets/shelf-photos/woven-geotextile.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Geotextile-GSI.JPG",
+    "alt": "Geotextile laid as a separation layer",
+    "creditTitle": "Geotextile-GSI.JPG",
+    "author": "Marilyn475",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "hdpe-drain": {
+    "path": "/assets/shelf-photos/hdpe-drain.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Polyethelene_corrugated_drainage_pipe.JPG",
+    "alt": "Corrugated polyethylene drainage pipe",
+    "creditTitle": "Polyethelene corrugated drainage pipe.JPG",
+    "author": "Dwight Burdette",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "catch-basin": {
+    "path": "/assets/shelf-photos/catch-basin.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Curb_inlet_and_catch_basin.jpg",
+    "alt": "A stormwater catch basin beside a kerb",
+    "creditTitle": "Curb inlet and catch basin.jpg",
+    "author": "Mds08011",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "gypsum-board": {
+    "path": "/assets/shelf-photos/gypsum-board.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Drywall_and_tools.jpg",
+    "alt": "Gypsum board sheets and drywall tools",
+    "creditTitle": "Drywall and tools.jpg",
+    "author": "Timothyjosephwood",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "moisture-board": {
+    "path": "/assets/shelf-photos/moisture-board.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Gipswandbauplatten.JPG",
+    "alt": "Gypsum partition with a water-resistant base course",
+    "creditTitle": "Gipswandbauplatten.JPG",
+    "author": "Franka Molitora",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fibre-cement": {
+    "path": "/assets/shelf-photos/fibre-cement.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Cement_Board.jpg",
+    "alt": "Cement board used as a wall lining",
+    "creditTitle": "Cement Board.jpg",
+    "author": "Swtpc6800 en:User:Swtpc6800 Michael Holley",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "steel-stud": {
+    "path": "/assets/shelf-photos/steel-stud.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:WikiCFSbracedwall.jpg",
+    "alt": "Cold-formed steel studs used to frame a wall",
+    "creditTitle": "WikiCFSbracedwall.jpg",
+    "author": "Dr. Cris Moen, Virginia Tech - Dept. of Civil & Environmental Engineering",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "drywall-screw": {
+    "path": "/assets/shelf-photos/drywall-screw.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Drywall-screws-v1_(1).png",
+    "alt": "Drywall screws with different sizes and finishes",
+    "creditTitle": "Drywall-screws-v1 (1).png",
+    "author": "Nathan Eady",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "joint-compound": {
+    "path": "/assets/shelf-photos/joint-compound.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Kitchen_renovation_spackling_to_cover_holes_and_tape_between_sheetrock_boards.JPG",
+    "alt": "Joint compound applied to gypsum board seams",
+    "creditTitle": "Kitchen renovation spackling to cover holes and tape between sheetrock boards.JPG",
+    "author": "Tomwsulcer",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "mineral-wool": {
+    "path": "/assets/shelf-photos/mineral-wool.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Rockwool_4lbs_per_ft3_fibrex5.jpg",
+    "alt": "Mineral wool insulation slabs",
+    "creditTitle": "Rockwool 4lbs per ft3 fibrex5.jpg",
+    "author": "Achim Hering",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "ceiling-tile": {
+    "path": "/assets/shelf-photos/ceiling-tile.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Dropped_concealed_2.JPG",
+    "alt": "Ceiling panels in a suspended ceiling system",
+    "creditTitle": "Dropped concealed 2.JPG",
+    "author": "Bungle",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "porcelain-tile": {
+    "path": "/assets/shelf-photos/porcelain-tile.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Polished_Porcelain_Floor_Tiling.jpg",
+    "alt": "Porcelain floor tiles installed in a grid",
+    "creditTitle": "Polished Porcelain Floor Tiling.jpg",
+    "author": "ColumbD",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ceramic-tile": {
+    "path": "/assets/shelf-photos/ceramic-tile.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Ceramic_tile_rectangle_white_fabric_pattern.jpg",
+    "alt": "A rectangular white ceramic wall tile",
+    "creditTitle": "Ceramic tile rectangle white fabric pattern.jpg",
+    "author": "Eric Polk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "tile-adhesive": {
+    "path": "/assets/shelf-photos/tile-adhesive.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Using_a_trowel_to_lay_floor_tiles.jpg",
+    "alt": "Tile adhesive spread with a notched trowel",
+    "creditTitle": "Using a trowel to lay floor tiles.jpg",
+    "author": "Francisco Gonzalez",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "tile-grout": {
+    "path": "/assets/shelf-photos/tile-grout.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Applying_grout.jpg",
+    "alt": "Tile grout being applied to joints",
+    "creditTitle": "Applying grout.jpg",
+    "author": "own",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "waterproof-membrane": {
+    "path": "/assets/shelf-photos/waterproof-membrane.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Applying_waterproofing_material_to_the_outside_of_a_tunnel.jpg",
+    "alt": "Waterproofing material being applied to a substrate",
+    "creditTitle": "Applying waterproofing material to the outside of a tunnel.jpg",
+    "author": "Siamsens",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "acrylic-primer": {
+    "path": "/assets/shelf-photos/acrylic-primer.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:White_primer_bucket.jpg",
+    "alt": "A bucket of white primer paint",
+    "creditTitle": "White primer bucket.jpg",
+    "author": "Daniel Case",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "interior-paint": {
+    "path": "/assets/shelf-photos/interior-paint.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Paint_bucket_and_brush.jpg",
+    "alt": "A paint bucket with a brush",
+    "creditTitle": "Paint bucket and brush.jpg",
+    "author": "Ionenlaser",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "silicone-sealant": {
+    "path": "/assets/shelf-photos/silicone-sealant.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Caulking.jpg",
+    "alt": "Sealant used with a caulking gun",
+    "creditTitle": "Caulking.jpg",
+    "author": "Achim Hering",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "expansion-foam": {
+    "path": "/assets/shelf-photos/expansion-foam.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Spray_Polyurethane_Foam_Application.jpg",
+    "alt": "Expansion foam being applied",
+    "creditTitle": "Spray Polyurethane Foam Application.jpg",
+    "author": "Chicagosprayfoam",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "pvc-conduit": {
+    "path": "/assets/shelf-photos/pvc-conduit.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Plastic_tubing.jpg",
+    "alt": "Plastic electrical conduit",
+    "creditTitle": "Plastic tubing.jpg",
+    "author": "Paul Goyette",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "junction-box": {
+    "path": "/assets/shelf-photos/junction-box.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Junction_box.jpg",
+    "alt": "Electrical junction box",
+    "creditTitle": "Junction box.jpg",
+    "author": "Achim Hering",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "copper-wire": {
+    "path": "/assets/shelf-photos/copper-wire.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Copper_cable_5G16.JPG",
+    "alt": "A coil of insulated building cable",
+    "creditTitle": "Copper cable 5G16.JPG",
+    "author": "Dmitry G",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "breaker": {
+    "path": "/assets/shelf-photos/breaker.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Four_1_pole_circuit_breakers_fitted_in_a_meter_box.jpg",
+    "alt": "Single-pole circuit breakers mounted in a meter box",
+    "creditTitle": "Four 1 pole circuit breakers fitted in a meter box.jpg",
+    "author": "Bidgee",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "led-panel": {
+    "path": "/assets/shelf-photos/led-panel.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:3000K_LED_T-Bar_Ceiling_Light.JPG",
+    "alt": "Example of a recessed LED panel in a ceiling",
+    "creditTitle": "3000K LED T-Bar Ceiling Light.JPG",
+    "author": "Rintojiang",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "water-pipe": {
+    "path": "/assets/shelf-photos/water-pipe.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Dura-Blue_PVC_Pipe_for_Underground_Water_Mains.JPG",
+    "alt": "Rigid PVC pipe for water supply",
+    "creditTitle": "Dura-Blue PVC Pipe for Underground Water Mains.JPG",
+    "author": "Dwight Burdette",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "ppr-elbow": {
+    "path": "/assets/shelf-photos/ppr-elbow.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Fitting_for_piping_PVC_1,5%22,_Class_C_(5363882922).jpg",
+    "alt": "Reference example of a plastic plumbing fitting",
+    "creditTitle": "Fitting for piping PVC 1,5\", Class C (5363882922).jpg",
+    "author": "SuSanA Secretariat",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "floor-drain": {
+    "path": "/assets/shelf-photos/floor-drain.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:-42_drain.jpg",
+    "alt": "A floor drain with a metal grate",
+    "creditTitle": "-42 drain.jpg",
+    "author": "Park taeho",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-translucent-roof-sheet": {
+    "path": "/assets/shelf-photos/catalog-translucent-roof-sheet.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Twinwall_Polycarbonate_Sheet.jpg",
+    "alt": "Translucent Polycarbonate Roofing Sheet",
+    "creditTitle": "Twinwall Polycarbonate Sheet.jpg",
+    "author": "MaterialScience100",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-roofing-nails": {
+    "path": "/assets/shelf-photos/catalog-roofing-nails.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:A_roofing_nail.jpg",
+    "alt": "Umbrella-Head Roofing Nails",
+    "creditTitle": "A roofing nail.jpg",
+    "author": "Jud McCranie",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-gutter-bracket": {
+    "path": "/assets/shelf-photos/catalog-gutter-bracket.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:GutterBracket.JPG",
+    "alt": "Rain Gutter Bracket",
+    "creditTitle": "GutterBracket.JPG",
+    "author": "Simon Speed",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "catalog-gray-cement": {
+    "path": "/assets/shelf-photos/catalog-gray-cement.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Bolsas_de_cemento_Plasticor.jpg",
+    "alt": "Standard Gray Cement",
+    "creditTitle": "Bolsas de cemento Plasticor.jpg",
+    "author": "Just a Man",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "catalog-building-sand": {
+    "path": "/assets/shelf-photos/catalog-building-sand.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Pile_of_Sand_for_Building_in_Anambra_State.jpg",
+    "alt": "Building Sand",
+    "creditTitle": "Pile of Sand for Building in Anambra State.jpg",
+    "author": "Johnnybam",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-ballast": {
+    "path": "/assets/shelf-photos/catalog-ballast.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Gravel_Pile_-_geograph.org.uk_-_8067081.jpg",
+    "alt": "Construction Ballast",
+    "creditTitle": "Gravel Pile - geograph.org.uk - 8067081.jpg",
+    "author": "Dave Thompson <img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progr",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "catalog-concrete-block": {
+    "path": "/assets/shelf-photos/catalog-concrete-block.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Cinder_block.jpg",
+    "alt": "Hollow Concrete Block, 6 in",
+    "creditTitle": "Cinder block.jpg",
+    "author": "Sergei S. Scurfield",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "catalog-clay-brick": {
+    "path": "/assets/shelf-photos/catalog-clay-brick.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Brick.jpg",
+    "alt": "Clay Building Brick",
+    "creditTitle": "Brick.jpg",
+    "author": "Andrewlister",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "catalog-steel-bar-y8": {
+    "path": "/assets/shelf-photos/catalog-steel-bar-y8.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar.jpg",
+    "alt": "Y8 Deformed Steel Bar, 12 m",
+    "creditTitle": "A bunch of rebar.jpg",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-steel-bar-y16": {
+    "path": "/assets/shelf-photos/catalog-steel-bar-y16.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:A_bunch_of_rebar_up_close.jpg",
+    "alt": "Y16 Deformed Steel Bar, 12 m",
+    "creditTitle": "A bunch of rebar up close.jpg",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-round-bar-r6": {
+    "path": "/assets/shelf-photos/catalog-round-bar-r6.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Stainless_Steel_Carbon_Steel_Mild_Steel_Duplex_Steel_nickel_Alloys_Titanium_CuproNickel_Round_Bar.jpg",
+    "alt": "R6 Round Steel Bar, 12 m",
+    "creditTitle": "Stainless Steel Carbon Steel Mild Steel Duplex Steel nickel Alloys Titanium CuproNickel Round Bar.jpg",
+    "author": "Jatinsanghvi",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "catalog-binding-wire": {
+    "path": "/assets/shelf-photos/catalog-binding-wire.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Steel_wire_02_ies.jpg",
+    "alt": "Steel Binding Wire",
+    "creditTitle": "Steel wire 02 ies.jpg",
+    "author": "Frank Vincentz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "catalog-chain-link": {
+    "path": "/assets/shelf-photos/catalog-chain-link.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Chain-link_fence.jpg",
+    "alt": "Chain-Link Fence Roll",
+    "creditTitle": "Chain-link fence.jpg",
+    "author": "Sergiu Dumitriu",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "catalog-angle-section": {
+    "path": "/assets/shelf-photos/catalog-angle-section.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Torsion_of_an_angle_steel1.JPG",
+    "alt": "Steel Angle Section, 1 in × 6 m",
+    "creditTitle": "Torsion of an angle steel1.JPG",
+    "author": "Sunspeanzler",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "catalog-wire-nails": {
+    "path": "/assets/shelf-photos/catalog-wire-nails.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Cluster-2.jpg",
+    "alt": "Wire Nails, 2 in",
+    "creditTitle": "Cluster-2.jpg",
+    "author": "tinspoon from Saarlouis",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "catalog-wood-screws": {
+    "path": "/assets/shelf-photos/catalog-wood-screws.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:4_SPAX_screws_with_partial_and_full_thread.jpg",
+    "alt": "Wood Screws, 100 Pack",
+    "creditTitle": "4 SPAX screws with partial and full thread.jpg",
+    "author": "Unknown author",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "catalog-drywall-screws": {
+    "path": "/assets/shelf-photos/catalog-drywall-screws.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Drywall-screws-v1_(1).png",
+    "alt": "Drywall Screws, 100 Pack",
+    "creditTitle": "Drywall-screws-v1 (1).png",
+    "author": "Nathan Eady",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "catalog-hex-bolt-m12": {
+    "path": "/assets/shelf-photos/catalog-hex-bolt-m12.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Bolt-with-nut.jpg",
+    "alt": "M12 Hex Bolt and Nut",
+    "creditTitle": "Bolt-with-nut.jpg",
+    "author": "Pavel Krok",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+  },
+  "catalog-coach-screw": {
+    "path": "/assets/shelf-photos/catalog-coach-screw.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Lag_bolt_screw_-_Din_571_(edited).png",
+    "alt": "Coach Screw",
+    "creditTitle": "Lag bolt screw - Din 571 (edited).png",
+    "author": "ARFISA Representaciones, SCP as creator and Public-Publicity as editor",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "catalog-wall-plugs": {
+    "path": "/assets/shelf-photos/catalog-wall-plugs.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Fischer_Universald%C3%BCbel_UX_10_aus_Biowerkstoff-8365.jpg",
+    "alt": "Wall Plugs, 100 Pack",
+    "creditTitle": "Fischer Universaldübel UX 10 aus Biowerkstoff-8365.jpg",
+    "author": "Raimond Spekking",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-staple-gun-staples": {
+    "path": "/assets/shelf-photos/catalog-staple-gun-staples.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Zszywki.jpg",
+    "alt": "Staple Gun Staples",
+    "creditTitle": "2023 Zszywki.jpg",
+    "author": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-plywood18": {
+    "path": "/assets/shelf-photos/catalog-plywood18.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Plywood.jpg",
+    "alt": "Plywood Sheet, 18 mm",
+    "creditTitle": "Plywood.jpg",
+    "author": "Rotor DB at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "catalog-mdf18": {
+    "path": "/assets/shelf-photos/catalog-mdf18.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:MDF_Sample.jpg",
+    "alt": "MDF Board, 18 mm",
+    "creditTitle": "MDF Sample.jpg",
+    "author": "Vaderluck at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "catalog-hardboard": {
+    "path": "/assets/shelf-photos/catalog-hardboard.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Hardboard.jpg",
+    "alt": "Hardboard Sheet",
+    "creditTitle": "Hardboard.jpg",
+    "author": "Dave Pape",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "catalog-mortice-lock": {
+    "path": "/assets/shelf-photos/catalog-mortice-lock.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Einsteckschloss_02_(fcm).jpg",
+    "alt": "Mortice Door Lock",
+    "creditTitle": "Einsteckschloss 02 (fcm).jpg",
+    "author": "Photograph: Frank C. Müller , Baden-Baden",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "catalog-pvc-pressure-pipe": {
+    "path": "/assets/shelf-photos/catalog-pvc-pressure-pipe.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:PVC_pressure.jpg",
+    "alt": "PVC Pressure Pipe, 1/2 in × 6 m",
+    "creditTitle": "PVC pressure.jpg",
+    "author": "Стрелец Игорь",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "catalog-galvanized-pipe": {
+    "path": "/assets/shelf-photos/catalog-galvanized-pipe.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Steel_pipe.jpg",
+    "alt": "Galvanized Steel Pipe, 3/4 in × 6 m",
+    "creditTitle": "Steel pipe.jpg",
+    "author": "Sắt Thép Biên Hòa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-hdpe-water-pipe": {
+    "path": "/assets/shelf-photos/catalog-hdpe-water-pipe.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Acu-Tech_HDPE_Pipe_Coils.jpg",
+    "alt": "HDPE Water Pipe Roll, 1/2 in × 50 m",
+    "creditTitle": "Acu-Tech HDPE Pipe Coils.jpg",
+    "author": "GordonJ86",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-pvc-elbow": {
+    "path": "/assets/shelf-photos/catalog-pvc-elbow.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Fitting_for_piping_PVC_1,5%22,_Class_C_(5363882922).jpg",
+    "alt": "PVC Elbow, 1/2 in",
+    "creditTitle": "Fitting for piping PVC 1,5\", Class C (5363882922).jpg",
+    "author": "SuSanA Secretariat",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "catalog-pvc-tee": {
+    "path": "/assets/shelf-photos/catalog-pvc-tee.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:T%C3%A9s_de_plomberie.jpg",
+    "alt": "PVC Tee, 1/2 in",
+    "creditTitle": "Tés de plomberie.jpg",
+    "author": "Mini.fb",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "catalog-brass-ball-valve": {
+    "path": "/assets/shelf-photos/catalog-brass-ball-valve.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Brass-Ball-Valve_MF_Butterfly_12592-360x480_(4999932531).jpg",
+    "alt": "Brass Ball Valve, 1/2 in",
+    "creditTitle": "Brass-Ball-Valve MF Butterfly 12592-360x480 (4999932531).jpg",
+    "author": "Emilian Robert Vicol from Com. Balanesti, Romania",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "catalog-bib-tap": {
+    "path": "/assets/shelf-photos/catalog-bib-tap.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Tap_3.jpg",
+    "alt": "Outdoor Bib Tap, 1/2 in",
+    "creditTitle": "Tap 3.jpg",
+    "author": "Kamalimaddy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-kitchen-sink": {
+    "path": "/assets/shelf-photos/catalog-kitchen-sink.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Spuelbecken.jpg",
+    "alt": "Stainless Steel Kitchen Sink",
+    "creditTitle": "Spuelbecken.jpg",
+    "author": "Thomas Renger from Stuttgart, Germany",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "catalog-showerhead": {
+    "path": "/assets/shelf-photos/catalog-showerhead.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Shower_head.JPG",
+    "alt": "Shower Head",
+    "creditTitle": "Shower head.JPG",
+    "author": "Nicole-Koehler",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "catalog-mixer-tap": {
+    "path": "/assets/shelf-photos/catalog-mixer-tap.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Grifo_monomando_de_cocina.jpg",
+    "alt": "Kitchen Sink Mixer Tap",
+    "creditTitle": "Grifo monomando de cocina.jpg",
+    "author": "Wiki LIC",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-thread-tape": {
+    "path": "/assets/shelf-photos/catalog-thread-tape.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:PTFE-Band.jpg",
+    "alt": "PTFE Thread Seal Tape",
+    "creditTitle": "PTFE-Band.jpg",
+    "author": "Dr. Reiner Düren aka ( RedPiranha )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "catalog-solvent-cement": {
+    "path": "/assets/shelf-photos/catalog-solvent-cement.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Water_Ram_Repair_Primer_and_Cement.jpg",
+    "alt": "PVC Solvent Cement, 250 mL",
+    "creditTitle": "Water Ram Repair Primer and Cement.jpg",
+    "author": "Jshin722",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "catalog-electrical-conduit": {
+    "path": "/assets/shelf-photos/catalog-electrical-conduit.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Rigid_Non-Metallic_Conduit_1.jpg",
+    "alt": "Rigid PVC Conduit, 20 mm × 3 m",
+    "creditTitle": "Rigid Non-Metallic Conduit 1.jpg",
+    "author": "Anibal Maysonet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-distribution-board": {
+    "path": "/assets/shelf-photos/catalog-distribution-board.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Fuse_box_on_hager_components.JPG",
+    "alt": "Consumer Distribution Board, 8-Way",
+    "creditTitle": "Fuse box on hager components.JPG",
+    "author": "Dmitry G",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "catalog-electrical-tape": {
+    "path": "/assets/shelf-photos/catalog-electrical-tape.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Electrical-tape_black.jpg",
+    "alt": "Electrical Insulation Tape",
+    "creditTitle": "Electrical-tape black.jpg",
+    "author": "Jonas Bergsten",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "catalog-white-paint": {
+    "path": "/assets/shelf-photos/catalog-white-paint.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:White_paint.jpg",
+    "alt": "White Emulsion Paint, 4 L",
+    "creditTitle": "White paint.jpg",
+    "author": "Phil Parker",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "catalog-wall-primer": {
+    "path": "/assets/shelf-photos/catalog-wall-primer.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:White_primer_bucket.jpg",
+    "alt": "Wall Primer Undercoat, 4 L",
+    "creditTitle": "White primer bucket.jpg",
+    "author": "Daniel Case",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "catalog-paint-thinner": {
+    "path": "/assets/shelf-photos/catalog-paint-thinner.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Thinner_premium,_in_bottle.jpg",
+    "alt": "Paint Thinner, 1 L",
+    "creditTitle": "Thinner premium, in bottle.jpg",
+    "author": "Trecex materiales SRL",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-sandpaper": {
+    "path": "/assets/shelf-photos/catalog-sandpaper.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Schleifpapier_verschiedene_Sorten.jpg",
+    "alt": "Sandpaper Sheet",
+    "creditTitle": "Schleifpapier verschiedene Sorten.jpg",
+    "author": "Simon Eugster – Simon / ?! 12:43, 14 May 2008 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "catalog-masking-tape": {
+    "path": "/assets/shelf-photos/catalog-masking-tape.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Roll_of_Masking_Tape_(32410678777).jpg",
+    "alt": "Masking Tape",
+    "creditTitle": "A Roll of Masking Tape (32410678777).jpg",
+    "author": "HireAHelper",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "catalog-roller-and-tray": {
+    "path": "/assets/shelf-photos/catalog-roller-and-tray.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Indoor_painting_supplies_(30185142347).jpg",
+    "alt": "Paint Roller and Tray, 9 in",
+    "creditTitle": "Indoor painting supplies (30185142347).jpg",
+    "author": "David Mulder",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "catalog-tape-measure": {
+    "path": "/assets/shelf-photos/catalog-tape-measure.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Measuring-tape.jpg",
+    "alt": "Retractable Tape Measure, 5 m",
+    "creditTitle": "Measuring-tape.jpg",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "catalog-tile-cutter": {
+    "path": "/assets/shelf-photos/catalog-tile-cutter.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Montolit_MASTERPIUMA_93_P3.jpg",
+    "alt": "Manual Tile Cutter",
+    "creditTitle": "Montolit MASTERPIUMA 93 P3.jpg",
+    "author": "Wielkijacek",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "catalog-garden-hose": {
+    "path": "/assets/shelf-photos/catalog-garden-hose.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_hose.jpg",
+    "alt": "Garden Hose",
+    "creditTitle": "Garden hose.jpg",
+    "author": "Nandhp",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "catalog-white-hdpe-pipe": {
+    "path": "/assets/shelf-photos/catalog-white-hdpe-pipe.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Acu-Therm_Coex_white_skinned_HDPE_Pipe_lengths..jpg",
+    "alt": "Acu-Therm White Co-Ex HDPE Pipe",
+    "creditTitle": "Acu-Therm Coex white skinned HDPE Pipe lengths..jpg",
+    "author": "GordonJ86",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+}

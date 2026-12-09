@@ -1,0 +1,29 @@
+<a class="back-link" href="/contractor">← Contractor dashboard</a>
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mt-3 mb-3">
+    <h1 class="mb-0">Supplier ratings</h1>
+    <a class="btn btn-primary" href="/contractor/supplier-ratings/new">Rate a supplier</a>
+</div>
+<p class="text-secondary mb-4">Keep a private record of completed purchases. Your latest rating for each supplier appears when you send an RFQ.</p>
+{{#if ratings}}
+<div class="row row-cols-1 row-cols-lg-2 g-3">
+    {{#each ratings}}
+    <div class="col">
+        <article class="surface h-100 p-3 p-md-4">
+            <div class="d-flex flex-wrap gap-2 align-items-start justify-content-between mb-2">
+                <h2 class="h5 mb-0 text-break">{{supplier_name}}</h2>
+                <span class="status">{{score}}/5 · {{recommendation_label}}</span>
+            </div>
+            <dl class="row mb-0">
+                <dt class="col-sm-5">Purchase reference</dt><dd class="col-sm-7">{{purchase_reference}}</dd>
+                <dt class="col-sm-5">Completed on</dt><dd class="col-sm-7">{{completed_on}}</dd>
+                <dt class="col-sm-5">Jobsite</dt><dd class="col-sm-7">{{site_name}}</dd>
+            </dl>
+            {{#if notes}}<p class="listing-description mb-3">{{notes}}</p>{{/if}}
+            <a class="btn btn-outline-secondary btn-sm" href="/contractor/supplier-ratings/{{rating_id}}/edit">Edit rating</a>
+        </article>
+    </div>
+    {{/each}}
+</div>
+{{else}}
+<div class="surface p-4"><p class="mb-0">No completed purchases have been rated yet.</p></div>
+{{/if}}

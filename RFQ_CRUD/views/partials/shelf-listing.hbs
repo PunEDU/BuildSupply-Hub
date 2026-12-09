@@ -1,0 +1,18 @@
+<p class="small text-secondary mb-2">{{#if (equal kind 'GOODS')}}Goods{{else}}Service{{/if}}{{#if supplier_name}} · {{supplier_name}}{{/if}}</p>
+{{#if photo}}
+<figure class="mb-3">
+    <img class="shelf-photo" src="{{photo.path}}" alt="{{photo.alt}}" width="600" height="400" loading="lazy" decoding="async">
+    {{#if photo.source}}<figcaption class="small text-secondary text-break mt-1">
+        <a href="{{photo.source}}" target="_blank" rel="noopener noreferrer" title="{{photo.creditTitle}}">Reference photo</a>{{#if photo.author}} · {{photo.author}}{{/if}}
+        {{#if photo.licenseUrl}} · <a href="{{photo.licenseUrl}}" target="_blank" rel="noopener noreferrer">{{photo.license}}</a>{{else}}{{#if photo.license}} · {{photo.license}}{{/if}}{{/if}}
+    </figcaption>{{/if}}
+</figure>
+{{/if}}
+<p class="listing-description mb-3">{{description}}</p>
+{{#if catalogSource}}<p class="small mb-3"><a href="{{catalogSource.url}}" target="_blank" rel="noopener noreferrer">Catalog source · {{catalogSource.name}}</a></p>{{/if}}
+<dl class="mb-0">
+    <dt>Indicative price</dt>
+    <dd>{{#if indicative_price}}TWD {{money indicative_price}}{{#if unit_label}} per {{unit_label}}{{/if}}{{else}}On request{{#if unit_label}} · {{unit_label}}{{/if}}{{/if}}</dd>
+    {{#if availability}}<dt>Availability</dt><dd>{{availability}}</dd>{{/if}}
+    <dt class="small text-secondary fw-normal">Last updated</dt><dd class="small text-secondary mb-0">{{updated_at}}</dd>
+</dl>

@@ -10,7 +10,7 @@
             <legend class="h6">Line {{line_no}} · {{material_name}}</legend>
             <p class="small text-secondary mb-2">Requested {{requested_quantity}} {{unit_code}} · {{specification_text}}</p>
             <div class="row g-3">
-                <div class="col-md-6">
+                <div class="col-md-3">
                     <label class="form-label" for="spec-{{rfq_item_id}}">Offered specification for line {{line_no}}</label>
                     <input class="form-control" id="spec-{{rfq_item_id}}" name="offered_specification_{{rfq_item_id}}" value="{{offered_specification}}" maxlength="500" required {{#if lineErrors.specification}}aria-invalid="true"{{/if}}>
                     {{#if lineErrors.specification}}<p class="field-error">{{lineErrors.specification}}</p>{{/if}}
@@ -24,6 +24,11 @@
                     <label class="form-label" for="price-{{rfq_item_id}}">Unit price for line {{line_no}}</label>
                     <input class="form-control" id="price-{{rfq_item_id}}" name="unit_price_{{rfq_item_id}}" type="number" min="0" max="9999999999.9999" step="0.0001" value="{{unit_price}}" required {{#if lineErrors.price}}aria-invalid="true"{{/if}}>
                     {{#if lineErrors.price}}<p class="field-error">{{lineErrors.price}}</p>{{/if}}
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label" for="discount-{{rfq_item_id}}">Discount for entire line {{line_no}}</label>
+                    <input class="form-control" id="discount-{{rfq_item_id}}" name="discount_{{rfq_item_id}}" type="number" min="0" max="9999999999.9999" step="0.0001" value="{{discount}}" placeholder="0" {{#if lineErrors.discount}}aria-invalid="true"{{/if}}>
+                    {{#if lineErrors.discount}}<p class="field-error">{{lineErrors.discount}}</p>{{/if}}
                 </div>
             </div>
         </fieldset>
@@ -49,6 +54,21 @@
                 {{#if errors.tax_basis_text}}<p class="field-error">{{errors.tax_basis_text}}</p>{{/if}}
             </div>
             <div class="col-md-6">
+                <label class="form-label" for="other-charge">Other mandatory charges (TWD)</label>
+                <input class="form-control" id="other-charge" name="other_charge" type="number" min="0" max="9999999999.9999" step="0.0001" value="{{values.other_charge}}" placeholder="Unknown" {{#if errors.other_charge}}aria-invalid="true"{{/if}}>
+                {{#if errors.other_charge}}<p class="field-error">{{errors.other_charge}}</p>{{/if}}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="other-charge-label">Other charge description</label>
+                <input class="form-control" id="other-charge-label" name="other_charge_label" value="{{values.other_charge_label}}" maxlength="255" {{#if errors.other_charge_label}}aria-invalid="true"{{/if}}>
+                {{#if errors.other_charge_label}}<p class="field-error">{{errors.other_charge_label}}</p>{{/if}}
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="commercial-terms">Commercial terms</label>
+                <textarea class="form-control" id="commercial-terms" name="commercial_terms" maxlength="1000" rows="2" {{#if errors.commercial_terms}}aria-invalid="true"{{/if}}>{{values.commercial_terms}}</textarea>
+                {{#if errors.commercial_terms}}<p class="field-error">{{errors.commercial_terms}}</p>{{/if}}
+            </div>
+            <div class="col-md-6">
                 <label class="form-label" for="quote-start">Promised delivery start</label>
                 <input class="form-control" id="quote-start" name="promised_delivery_start" type="datetime-local" value="{{values.promised_delivery_start}}" required {{#if errors.promised_delivery_start}}aria-invalid="true"{{/if}}>
                 {{#if errors.promised_delivery_start}}<p class="field-error">{{errors.promised_delivery_start}}</p>{{/if}}
@@ -59,7 +79,7 @@
                 {{#if errors.promised_delivery_end}}<p class="field-error">{{errors.promised_delivery_end}}</p>{{/if}}
             </div>
             <div class="col-md-6">
-                <label class="form-label" for="valid-through">Valid through (UTC date)</label>
+                <label class="form-label" for="valid-through">Valid through (Asia/Taipei)</label>
                 <input class="form-control" id="valid-through" name="valid_through" type="date" value="{{values.valid_through}}" required {{#if errors.valid_through}}aria-invalid="true"{{/if}}>
                 {{#if errors.valid_through}}<p class="field-error">{{errors.valid_through}}</p>{{/if}}
             </div>

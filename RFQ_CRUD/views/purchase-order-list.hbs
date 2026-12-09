@@ -1,4 +1,4 @@
-<a class="back-link" href="/contractor">← Contractor dashboard</a>
+<a class="back-link" href="{{#if supplier}}/supplier{{else}}/contractor{{/if}}">← {{#if supplier}}Supplier{{else}}Contractor{{/if}} dashboard</a>
 <h1 class="mt-3 mb-4">Purchase orders</h1>
 <div class="surface overflow-hidden">
     {{#if orders}}
@@ -8,7 +8,7 @@
             <tbody>
                 {{#each orders}}
                 <tr>
-                    <th scope="row"><a href="/contractor/purchase-orders/{{po_id}}">{{po_number}}</a></th>
+                    <th scope="row"><a href="{{../orderPath}}/{{po_id}}">{{po_number}}</a></th>
                     <td>{{rfq_number}}</td><td>{{supplier_name}}</td><td>{{site_name}}</td>
                     <td><span class="status">{{status}}</span></td>
                 </tr>
@@ -17,6 +17,6 @@
         </table>
     </div>
     {{else}}
-    <p class="text-secondary p-4 mb-0">Prepare a purchase order from a selected quotation to see it here.</p>
+    <p class="text-secondary p-4 mb-0">{{#if supplier}}No purchase orders have been issued to your company.{{else}}Prepare a purchase order from a selected quotation to see it here.{{/if}}</p>
     {{/if}}
 </div>

@@ -1,16 +1,32 @@
 const { randomBytes } = require('node:crypto');
+const { inTransaction } = require('./db');
 
-const buyerScope = `r.created_by_user_id = ? AND (
-    r.jobsite_id IS NULL OR EXISTS (
-        SELECT 1 FROM buyer_jobsite AS b
-        WHERE b.buyer_id = r.created_by_user_id AND b.jobsite_id = r.jobsite_id
-    )
-)`;
+const buyerScope = `EXISTS (SELECT 1 FROM app_user AS viewer WHERE viewer.user_id = ? AND (
+    (r.created_by_user_id = viewer.user_id AND (r.jobsite_id IS NULL OR (NOT EXISTS (
+        SELECT 1 FROM rfq_organization AS o WHERE o.rfq_id = r.rfq_id
+    ) AND EXISTS (
+        SELECT 1 FROM buyer_jobsite AS b WHERE b.buyer_id = viewer.user_id AND b.jobsite_id = r.jobsite_id
+    )))) OR EXISTS (SELECT 1 FROM jobsite_role AS g JOIN organization_jobsite AS j ON j.jobsite_id = g.jobsite_id
+        JOIN rfq_organization AS o ON o.rfq_id = r.rfq_id AND o.organization_id = j.organization_id
+        JOIN organization_member AS m ON m.organization_id = j.organization_id AND m.user_id = g.user_id
+        WHERE g.jobsite_id = r.jobsite_id AND g.user_id = viewer.user_id AND g.capability = 'PURCHASER')
+))`;
 
 function createRfqStore(pool) {
     async function rows(sql, params = [], connection = pool) {
         const [result] = await connection.execute(sql, params);
         return result;
+    }
+
+    async function allowedSite(connection, buyerId, siteId) {
+        if (!siteId) return {};
+        const [site] = await rows(`SELECT j.organization_id FROM buyer_jobsite AS b
+            LEFT JOIN organization_jobsite AS j ON j.jobsite_id = b.jobsite_id AND EXISTS (
+                SELECT 1 FROM jobsite_role AS gr JOIN organization_member AS m
+                    ON m.organization_id = j.organization_id AND m.user_id = gr.user_id
+                WHERE gr.jobsite_id = j.jobsite_id AND gr.user_id = b.buyer_id AND gr.capability = 'PURCHASER'
+            ) WHERE b.buyer_id = ? AND b.jobsite_id = ? FOR SHARE OF b`, [buyerId, siteId], connection);
+        return site;
     }
 
     async function getRfq(buyerId, rfqId, connection = pool, lock = false) {
@@ -73,8 +89,16 @@ function createRfqStore(pool) {
             return rows('SELECT company_id, supplier_name FROM supplier ORDER BY supplier_name, company_id');
         },
         listInvitedSuppliers(rfqId) {
-            return rows(`SELECT s.supplier_name FROM invitation AS i JOIN supplier AS s ON s.company_id = i.supplier_company_id
+            return rows(`SELECT i.invitation_id, s.supplier_name, i.revoked_at,
+                    i.revoked_at IS NULL AND i.expires_at > UTC_TIMESTAMP() AS can_revoke
+                FROM invitation AS i JOIN supplier AS s ON s.company_id = i.supplier_company_id
                 WHERE i.rfq_id = ? ORDER BY s.supplier_name`, [rfqId]);
+        },
+        async revokeInvitation(buyerId, rfqId, invitationId) {
+            const result = await rows(`UPDATE invitation AS i JOIN rfq AS r ON r.rfq_id = i.rfq_id
+                SET i.revoked_at = UTC_TIMESTAMP() WHERE ${buyerScope} AND r.rfq_id = ? AND i.invitation_id = ?
+                AND i.revoked_at IS NULL AND i.expires_at > UTC_TIMESTAMP()`, [buyerId, rfqId, invitationId]);
+            return result.affectedRows === 1;
         },
         sendRfq(buyerId, rfqId, version, supplierIds) {
             return writeDraft(buyerId, rfqId, async (rfq, connection) => {
@@ -103,17 +127,26 @@ function createRfqStore(pool) {
         },
         async addRfq(buyerId, fields) {
             const number = `RFQ-${randomBytes(8).toString('hex').toUpperCase()}`;
-            const result = await rows(`INSERT INTO rfq (rfq_number, created_by_user_id, jobsite_id,
-                delivery_address_text, requested_delivery_start, requested_delivery_end) VALUES (?, ?, ?, ?, ?, ?)`,
-            [number, buyerId, ...fields]);
-            return result.insertId;
+            return inTransaction(pool, async connection => {
+                const site = await allowedSite(connection, buyerId, fields[0]);
+                if (!site) return null;
+                const result = await rows(`INSERT INTO rfq (rfq_number, created_by_user_id, jobsite_id,
+                    delivery_address_text, requested_delivery_start, requested_delivery_end) VALUES (?, ?, ?, ?, ?, ?)`,
+                [number, buyerId, ...fields], connection);
+                if (site.organization_id) await rows('INSERT INTO rfq_organization VALUES (?, ?)', [result.insertId, site.organization_id], connection);
+                return result.insertId;
+            });
         },
         updateRfq(buyerId, rfqId, version, fields) {
             return writeDraft(buyerId, rfqId, async (rfq, connection) => {
                 if (rfq.lock_version !== version) return 'stale';
+                const site = await allowedSite(connection, buyerId, fields[0]);
+                const [owner] = await rows('SELECT organization_id FROM rfq_organization WHERE rfq_id = ?', [rfqId], connection);
+                if (!site || (owner && owner.organization_id !== site.organization_id)) return 'organization';
                 await rows(`UPDATE rfq SET jobsite_id = ?, delivery_address_text = ?, requested_delivery_start = ?,
                     requested_delivery_end = ?, lock_version = lock_version + 1 WHERE rfq_id = ?`,
                 [...fields, rfqId], connection);
+                if (!owner && site.organization_id) await rows('INSERT INTO rfq_organization VALUES (?, ?)', [rfqId, site.organization_id], connection);
                 return 'saved';
             });
         },

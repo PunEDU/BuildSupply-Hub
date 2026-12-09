@@ -4,8 +4,16 @@
         {{#if isContractor}}
         <a class="btn btn-primary" href="/contractor/rfqs">Requests for quotation</a>
         <a class="btn btn-outline-secondary" href="/contractor/purchase-orders">Purchase orders</a>
+        <a class="btn btn-outline-secondary" href="/contractor/shelf">Supplier Shelf</a>
+        <a class="btn btn-outline-secondary" href="/contractor/supplier-ratings">Supplier ratings</a>
+        <a class="btn btn-outline-secondary" href="/contractor/supplier-history">Supplier outcome history</a>
+        {{#if user.is_org_admin}}<a class="btn btn-outline-secondary" href="/contractor/organization">Organization settings</a>{{/if}}
+        {{#if user.is_operator}}<a class="btn btn-outline-secondary" href="/operator/finance">Hub fee ledger</a>{{/if}}
         {{else}}
         <a class="btn btn-primary" href="/supplier/invitations">RFQ invitations</a>
+        <a class="btn btn-outline-secondary" href="/supplier/shelf">My Shelf</a>
+        <a class="btn btn-outline-secondary" href="/supplier/purchase-orders">Purchase orders</a>
+        <a class="btn btn-outline-secondary" href="/supplier/payouts">Payments and payouts</a>
         {{/if}}
     </nav>
 </div>

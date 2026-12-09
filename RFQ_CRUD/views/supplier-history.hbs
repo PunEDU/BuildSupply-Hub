@@ -1,0 +1,43 @@
+<a class="back-link" href="/contractor">← Contractor dashboard</a>
+<h1 class="mt-3">Supplier outcome history</h1>
+<p class="text-secondary">Private to authorized purchasers. History covers the past 12 months of closed orders for your assigned jobsites.</p>
+{{#if org}}
+<form class="surface p-3 mb-3" method="get" action="/contractor/supplier-history">
+    <div class="row g-3 align-items-end">
+        <label class="col-md-5">Organization<select name="org" class="form-select">
+            {{#each organizations}}<option value="{{organization_id}}" {{#if (equal organization_id ../org.organization_id)}}selected{{/if}}>{{organization_name}}</option>{{/each}}
+        </select></label>
+        <label class="col-md-5">Supplier<select name="supplier" class="form-select">
+            <option value="">All suppliers</option>
+            {{#each suppliers}}<option value="{{id}}" {{#if (equal id ../company)}}selected{{/if}}>{{name}}</option>{{/each}}
+        </select></label>
+        <div class="col-md-2"><button class="btn btn-primary" type="submit">View history</button></div>
+    </div>
+</form>
+<section class="surface p-3 p-md-4 mb-3" aria-labelledby="history-metrics">
+    <h2 id="history-metrics" class="h5">On-time fulfilment against the original promise</h2>
+    <p class="mb-1"><strong>{{summary.metric}}</strong> · {{summary.onTime}} on time out of {{summary.eligible}} eligible closed orders</p>
+    {{#if summary.latestClosure}}<p class="small mb-1">Last eligible order closed {{summary.latestClosure}} UTC.</p>{{/if}}
+    <p class="small mb-0">Open {{summary.open}} · Overdue {{summary.overdue}} · Closed before arrival {{summary.cancelled}} · Missing evidence {{summary.missingEvidence}} · Orders with unresolved payment disputes {{summary.disputed}}</p>
+</section>
+{{#if rows}}
+<div class="surface p-3 p-md-4 table-responsive">
+    <table class="table align-middle mb-0">
+        <thead><tr><th scope="col">Purchase order</th><th scope="col">Original deadline</th><th scope="col">Current deadline</th><th scope="col">Actual arrival</th><th scope="col">Outcome</th></tr></thead>
+        <tbody>{{#each rows}}<tr>
+            <th scope="row"><a href="/contractor/purchase-orders/{{po_id}}#fulfillment">{{po_number}}</a><span class="d-block small fw-normal">{{supplier_name}} · {{site_name}}</span></th>
+            <td>{{#if original_deadline}}{{original_deadline}}{{else}}—{{/if}}</td>
+            <td>{{#if effective_deadline}}{{effective_deadline}}<span class="d-block small">Revision {{effective_revision}}</span>{{else}}—{{/if}}</td>
+            <td>{{#if first_arrival}}First {{first_arrival}}<br>Last {{last_arrival}}{{else}}—{{/if}}</td>
+            <td>{{statusLabel}}{{#if last_inspection}}<span class="d-block small">Last inspection {{last_inspection}} UTC</span>{{/if}}{{#if closed_at}}<span class="d-block small">Closed {{closed_at}} UTC</span>{{/if}}
+                {{#if open_disputes}}<a class="d-block small" href="/contractor/purchase-orders/{{po_id}}#payments">Unresolved payment disputes {{open_disputes}}</a>{{/if}}</td>
+        </tr>{{/each}}</tbody>
+    </table>
+    <p class="small text-secondary mb-0 mt-2">Deadlines and physical arrivals use Asia/Taipei.</p>
+</div>
+{{else}}
+<p class="surface p-3 text-secondary">No recorded outcomes for this selection.</p>
+{{/if}}
+{{else}}
+<p class="surface p-3 text-secondary">No organizations with a Purchaser jobsite assignment.</p>
+{{/if}}

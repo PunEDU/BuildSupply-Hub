@@ -1,0 +1,414 @@
+[
+  {
+    "company": "DEMO0001",
+    "workspace": "supplier-a",
+    "items": [
+      {
+        "key": "catalog-translucent-roof-sheet",
+        "title": "Translucent Polycarbonate Roofing Sheet",
+        "description": "Twinwall sheet for letting light through awnings and covered walkways.",
+        "unit": "m",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-roofing-nails",
+        "title": "Umbrella-Head Roofing Nails",
+        "description": "Wide-head nails used to secure corrugated roofing sheets.",
+        "unit": "kg",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-gutter-bracket",
+        "title": "Rain Gutter Bracket",
+        "description": "Support bracket for securing a rainwater gutter to a fascia.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-gray-cement",
+        "title": "Standard Gray Cement",
+        "description": "General-purpose gray cement for concrete and mortar mixes.",
+        "unit": "bag",
+        "sourceName": "Arzak Alae International",
+        "sourceUrl": "https://www.arzak-alae-international.com/en/building-construction-materials/cement/standard-gray-cement/"
+      },
+      {
+        "key": "catalog-building-sand",
+        "title": "Building Sand",
+        "description": "Fine aggregate for masonry mortar and other site mixes.",
+        "unit": "t",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-ballast",
+        "title": "Construction Ballast",
+        "description": "Coarse graded aggregate for concrete and general construction.",
+        "unit": "t",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-concrete-block",
+        "title": "Hollow Concrete Block, 6 in",
+        "description": "Concrete masonry unit for wall and partition construction.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-clay-brick",
+        "title": "Clay Building Brick",
+        "description": "Fired clay masonry brick for general construction.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-steel-bar-y8",
+        "title": "Y8 Deformed Steel Bar, 12 m",
+        "description": "Ribbed steel bar used for concrete reinforcement.",
+        "unit": "12 m bar",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-steel-bar-y16",
+        "title": "Y16 Deformed Steel Bar, 12 m",
+        "description": "Ribbed steel reinforcement for structural concrete work.",
+        "unit": "12 m bar",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-round-bar-r6",
+        "title": "R6 Round Steel Bar, 12 m",
+        "description": "Smooth round steel bar supplied in a 12 m length.",
+        "unit": "12 m bar",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-binding-wire",
+        "title": "Steel Binding Wire",
+        "description": "Coiled steel tie wire for securing reinforcement at intersections.",
+        "unit": "coil",
+        "sourceName": "Arzak Alae International",
+        "sourceUrl": "https://www.arzak-alae-international.com/en/building-construction-materials/steel-wire/binding-wire-fil-d-attache/"
+      },
+      {
+        "key": "catalog-chain-link",
+        "title": "Chain-Link Fence Roll",
+        "description": "Interwoven steel fencing fabric supplied as a roll.",
+        "unit": "roll",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-angle-section",
+        "title": "Steel Angle Section, 1 in × 6 m",
+        "description": "L-shaped section for corner frames, edging and supports.",
+        "unit": "6 m length",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-wire-nails",
+        "title": "Wire Nails, 2 in",
+        "description": "Straight wire nails for general site carpentry.",
+        "unit": "kg",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-wood-screws",
+        "title": "Wood Screws, 100 Pack",
+        "description": "Threaded wood fasteners for timber and sheet materials.",
+        "unit": "100-piece box",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-drywall-screws",
+        "title": "Drywall Screws, 100 Pack",
+        "description": "Countersunk screws for attaching gypsum board to framing.",
+        "unit": "100-piece box",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-hex-bolt-m12",
+        "title": "M12 Hex Bolt and Nut",
+        "description": "Hex-head machine bolt supplied with a matching nut.",
+        "unit": "set",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-coach-screw",
+        "title": "Coach Screw",
+        "description": "Hex-head lag screw for heavy timber connections.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-wall-plugs",
+        "title": "Wall Plugs, 100 Pack",
+        "description": "Plastic anchors for compatible screws in masonry and other wall substrates.",
+        "unit": "100-piece pack",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-staple-gun-staples",
+        "title": "Staple Gun Staples",
+        "description": "Boxed metal staples for compatible manual or powered staple guns.",
+        "unit": "box",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-plywood18",
+        "title": "Plywood Sheet, 18 mm",
+        "description": "Layered wood sheet for cabinetry, site fabrication and temporary work.",
+        "unit": "sheet",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-mdf18",
+        "title": "MDF Board, 18 mm",
+        "description": "Medium-density fibreboard for dry interior joinery and finishing.",
+        "unit": "sheet",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-hardboard",
+        "title": "Hardboard Sheet",
+        "description": "Dense fibreboard used as a backing, lining or protected interior surface.",
+        "unit": "sheet",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-mortice-lock",
+        "title": "Mortice Door Lock",
+        "description": "Lock case recessed inside a compatible door edge.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      }
+    ]
+  },
+  {
+    "company": "DEMO0002",
+    "workspace": "supplier-b",
+    "items": [
+      {
+        "key": "catalog-pvc-pressure-pipe",
+        "title": "PVC Pressure Pipe, 1/2 in × 6 m",
+        "description": "Rigid pipe for compatible pressurized water distribution fittings.",
+        "unit": "6 m length",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-white-hdpe-pipe",
+        "title": "Acu-Therm White Co-Ex HDPE Pipe",
+        "description": "White-coated polyethylene pressure pipe for above-ground water applications.",
+        "unit": "length",
+        "sourceName": "Acu-Tech",
+        "sourceUrl": "https://www.acu-tech.com.au/acu-therm-co-ex-pipes/"
+      },
+      {
+        "key": "catalog-galvanized-pipe",
+        "title": "Galvanized Steel Pipe, 3/4 in × 6 m",
+        "description": "Zinc-coated steel pipe supplied in a 6 m length.",
+        "unit": "6 m length",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-hdpe-water-pipe",
+        "title": "HDPE Water Pipe Roll, 1/2 in × 50 m",
+        "description": "Flexible polyethylene water pipe supplied as a coil.",
+        "unit": "50 m roll",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-pvc-elbow",
+        "title": "PVC Elbow, 1/2 in",
+        "description": "Elbow fitting for turning a compatible PVC pipe run.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-pvc-tee",
+        "title": "PVC Tee, 1/2 in",
+        "description": "Three-way branch fitting for compatible PVC pipe.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-garden-hose",
+        "title": "Garden Hose",
+        "description": "Flexible water hose for cleaning, irrigation and general outdoor use.",
+        "unit": "m",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-brass-ball-valve",
+        "title": "Brass Ball Valve, 1/2 in",
+        "description": "Quarter-turn shutoff valve for compatible threaded fittings.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-bib-tap",
+        "title": "Outdoor Bib Tap, 1/2 in",
+        "description": "Wall-mounted outlet tap for utility and garden water connections.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-kitchen-sink",
+        "title": "Stainless Steel Kitchen Sink",
+        "description": "Steel basin for mounting in a prepared countertop opening.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-showerhead",
+        "title": "Shower Head",
+        "description": "Water outlet head for a compatible shower connection.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-mixer-tap",
+        "title": "Kitchen Sink Mixer Tap",
+        "description": "Single-lever fitting for hot and cold water at a sink.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-thread-tape",
+        "title": "PTFE Thread Seal Tape",
+        "description": "Tape for sealing compatible threaded pipe joints.",
+        "unit": "roll",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-solvent-cement",
+        "title": "PVC Solvent Cement, 250 mL",
+        "description": "Solvent-based bonding material for compatible PVC pipe and fittings.",
+        "unit": "250 mL tin",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-electrical-conduit",
+        "title": "Rigid PVC Conduit, 20 mm × 3 m",
+        "description": "Non-metallic conduit for routing and protecting electrical wiring.",
+        "unit": "3 m length",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-distribution-board",
+        "title": "Consumer Distribution Board, 8-Way",
+        "description": "Enclosure for organizing and protecting electrical branch circuits.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-electrical-tape",
+        "title": "Electrical Insulation Tape",
+        "description": "Flexible black tape for insulating compatible electrical joints.",
+        "unit": "roll",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-white-paint",
+        "title": "White Emulsion Paint, 4 L",
+        "description": "Water-based wall finish supplied in a four-litre container.",
+        "unit": "4 L can",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-wall-primer",
+        "title": "Wall Primer Undercoat, 4 L",
+        "description": "Undercoat for preparing suitable surfaces before the finish coat.",
+        "unit": "4 L can",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-paint-thinner",
+        "title": "Paint Thinner, 1 L",
+        "description": "Solvent for use with compatible solvent-based coatings.",
+        "unit": "1 L bottle",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-sandpaper",
+        "title": "Sandpaper Sheet",
+        "description": "Abrasive paper for smoothing and preparation before finishing.",
+        "unit": "sheet",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-masking-tape",
+        "title": "Masking Tape",
+        "description": "Removable paper tape for protecting edges during painting.",
+        "unit": "roll",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-roller-and-tray",
+        "title": "Paint Roller and Tray, 9 in",
+        "description": "Roller and paint tray for coating large flat surfaces.",
+        "unit": "set",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-tape-measure",
+        "title": "Retractable Tape Measure, 5 m",
+        "description": "Handheld tape measure for marking and layout on site.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      },
+      {
+        "key": "catalog-tile-cutter",
+        "title": "Manual Tile Cutter",
+        "description": "Bench tool for scoring and snapping compatible ceramic tiles.",
+        "unit": "piece",
+        "sourceName": "Gasiko Hardware & Construction",
+        "sourceUrl": "https://gasiko.com/image-credits"
+      }
+    ]
+  }
+]

@@ -19,6 +19,8 @@ async function seedWorkflow(pool) {
         const rfq = await execute(`INSERT INTO rfq (rfq_number, jobsite_id, created_by_user_id, delivery_address_text,
             requested_delivery_start, requested_delivery_end) VALUES (?, ?, ?, ?, ?, ?)`,
         [number, siteId, buyerId, 'Riverside Renovation, north gate', start, end]);
+        await execute(`INSERT INTO rfq_organization (rfq_id, organization_id)
+            SELECT ?, organization_id FROM organization_jobsite WHERE jobsite_id = ?`, [rfq.insertId, siteId]);
         await populate?.(rfq.insertId);
         await execute('INSERT INTO demo_rfq (fixture_key, rfq_id) VALUES (?, ?)', [key, rfq.insertId]);
         return true;
@@ -61,9 +63,16 @@ async function seedWorkflow(pool) {
                         VALUES (?, ?, 'Type I', 10, ?, ?)`, [quote.insertId, item.insertId, unit.unit_id, alternative ? 95 : 100]);
                     await execute(`INSERT INTO quote_charge (quote_version_id, charge_type, amount)
                         VALUES (?, 'FREIGHT', ?), (?, 'TAX', 0)`, [quote.insertId, alternative ? null : 50, quote.insertId]);
+                    await execute(`INSERT INTO quote_commercial_terms (quote_version_id, other_charge, commercial_terms)
+                        VALUES (?, 0, 'Walkthrough example')`, [quote.insertId]);
                 }
                 await execute("UPDATE rfq SET status = 'SENT', lock_version = 2 WHERE rfq_id = ?", [rfqId]);
             });
+        // Older walkthroughs used the same known charges before commercial terms had their own table.
+        await execute(`INSERT IGNORE INTO quote_commercial_terms (quote_version_id, other_charge, commercial_terms)
+            SELECT q.quote_version_id, 0, 'Walkthrough example' FROM demo_rfq AS demo JOIN invitation AS i ON i.rfq_id = demo.rfq_id
+            JOIN quote_version AS q ON q.invitation_id = i.invitation_id
+            WHERE demo.fixture_key = 'walkthrough-comparison' AND q.version_no = 1 AND q.tax_basis_text = 'Zero tax for the review example'`);
         await connection.commit();
         return Number(draft) + Number(comparison);
     } catch (error) {
